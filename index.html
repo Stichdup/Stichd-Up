@@ -637,7 +637,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
             Customise Now
             <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a href="#products" class="ghost">Factory Look in 1 Click</a>
+          <a href="#start" class="ghost">Factory Look in 1 Click</a>
         </div>
       </div>
     </div>
@@ -1359,6 +1359,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
           reply_to:     email,
         }
       ).then(function() {
+        try{ if(window.fbq) fbq('track','Lead'); }catch(e){}
         btn.textContent = '✓ Sent — we\'ll be in touch within 48 hours';
         btn.style.background = '#16a34a';
         document.getElementById('f-name').value    = '';
@@ -2227,12 +2228,13 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       var url=data.data&&data.data.cartCreate&&data.data.cartCreate.cart&&data.data.cartCreate.cart.checkoutUrl;
       if(!url) throw new Error('No checkout URL');
       if(btn){ btn.disabled=false; btn.textContent=product==='install'?'Proceed to Checkout':'Add DIY Kit to Cart'; }
+      try{ if(window.fbq){ var _pn = product==='install'?'Pro Install Wrap':'DIY Kit Wrap'; fbq('track','AddToCart',{content_name:_pn,content_type:'product',currency:'AUD'}); fbq('track','InitiateCheckout',{content_name:_pn,currency:'AUD'}); } }catch(e){}
       if(product === 'install') {
         /* Show confirmation popup before redirecting to checkout */
         showInstallPopup(url);
       } else {
         closeCfg();
-        window.location.href = url;
+        setTimeout(function(){ window.location.href = url; }, 300);
       }
     }).catch(function(e){
       console.error(e);
