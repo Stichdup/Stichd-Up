@@ -1975,6 +1975,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     if (dgCircle) { dgCircle.classList.add('sel'); STITCH_VAL='Dark Grey'; document.getElementById('stitch-label').textContent='Dark Grey'; }
 
     cfgUpdate();
+    if (window.previewFactoryLook) previewFactoryLook();
   }
 
   /* ═══ STITCH PICKER ═══ */
@@ -2131,6 +2132,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
         '</button>'+
         '<p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">Free shipping anywhere in Australia · 10–14 business days</p>';
     }
+    if (window.mountPreviewButton) mountPreviewButton();
     updateNextBtn();
   }
 
@@ -2166,8 +2168,9 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       {key:'Address',      value: (document.getElementById('v-address') ? document.getElementById('v-address').value.trim() : '') || 'Not provided'},
       {key:'Side Material',value: sideStr},
       {key:'Top & Bottom', value: topStr || sideStr + ' (same as sides)'},
-      {key:'Stitching',    value: STITCH_VAL},
+      {key:'Stitching',    value: STITCH_VAL || 'White'}, /* White is shown as selected by default */
       {key:'Centre Marker',value: document.getElementById('sel-marker').value},
+      {key:'Paddle Shifters',value: PADDLE_VAL || 'Not answered'},
     ];
     if (product==='install') attrs.push({key:'Area',value:areaLabel[SELECTED_AREA]||''});
     if (PHOTO_URL) attrs.push({key:'Wheel Photo',value:PHOTO_URL});
@@ -2308,5 +2311,6 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     if(e.target === this) closeInstallPopup();
   });
   </script>
+  <script src="/wheel-preview.js"></script>
 </body>
 </html>
