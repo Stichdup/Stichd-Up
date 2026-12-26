@@ -51,7 +51,10 @@ const PHOTOS=[
  {shape:'rav4-older',make:'toyota',models:['RAV4'],from:2013,to:2018,label:'2013 to 2018 Toyota RAV4'},
  {shape:'rav4-older',make:'toyota',models:['Corolla'],from:2013,to:2018,label:'2013 to 2018 Toyota Corolla style'},
  {shape:'rav4-older',make:'toyota',models:['Camry'],from:2012,to:2017,label:'2012 to 2017 Toyota Camry style'},
- {shape:'honda',make:'honda',label:'Newer Honda'}];
+ {shape:'honda',make:'honda',label:'Newer Honda'},
+ // Same generation, 2012 to 2020. The D-MAX changed shape after that, so a blank year shows the example.
+ {shape:'colorado',make:'holden',models:['Colorado'],from:2012,to:2020,label:'2012 to 2020 Holden Colorado'},
+ {shape:'colorado',make:'isuzu',models:['D-MAX'],from:2012,to:2020,needsYear:true,label:'2012 to 2020 Isuzu D-MAX style'}];
 // No photo for their car: the customer can switch between these two.
 const EXAMPLES=[['other','3 spoke'],['other-4','4 spoke']];
 const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&(!p.models||p.models.includes(model))&&(year?year>=(p.from||0)&&year<=(p.to||9999):!p.needsYear));
