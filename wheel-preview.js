@@ -213,7 +213,7 @@ window.openWheelPreview=async function(){
  $('wp-label').textContent=p?p.label+' wheel shown. Yours may look different':'Example wheels only, not your car';
  const rows=[['Car',[c.makeName,c.model,c.year||''].filter(Boolean).join(' ')||'Not chosen yet'],['Top and bottom',partName(c.topMat,c.topCol)],['Sides',partName(c.sideMat,c.sideCol)],['Stitching',c.stitch],['Marker',name?type+', '+name:'None'],['Paddle shifters',c.paddle||'Not answered yet']];
  $('wp-spec').replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}));
- $('wp-kit').textContent=CFG_PRODUCT==='install'?'Pro install':'DIY kit';
+ $('wp-kit').textContent=CFG_PRODUCT==='install'?'Professional Mobile Install':'DIY Install Kit';
  $('wp-price').textContent='$'+calcPrice()+' AUD';
  D.showModal();D.scrollTop=0};
 
