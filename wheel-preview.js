@@ -13,7 +13,9 @@ const $=i=>document.getElementById(i);
 // To add a wheel: put its photo set in /images/wheels, its outline in wheel-preview-data.js and its models here.
 const PHOTOS=[
  {shape:'subaru',make:'subaru',models:['Outback','Liberty','Legacy'],from:2015,to:2017,label:'2015 to 2017 Subaru Liberty and Outback'},
- {shape:'bmw',make:'bmw',models:['X5','X6','X5 G05','X6 G06'],from:2019,label:'BMW X5 and X6 M Sport'},
+ // BMW: the M Sport wheel from 2019. Names that also cover older cars need a year first.
+ {shape:'bmw',make:'bmw',models:['X5','X6','2 Series F44','2 Series U06','3 Series G20','4 Series G22','4 Series G23','4 Series G26','5 Series G30','5 Series G60','6 Series G32','7 Series G11','7 Series G12','7 Series G70','8 Series G14','8 Series G15','8 Series G16','F92','F93','G12','G15','G16','G23','G26','G42','G61','G83','M2 G87','M3 G80','M4 G822021','M5 F90','M8 F91','X1 U11','X2 U10','X3 G01','X3 M X3M F97','X4 G02','X4 M X4M F98','X5 G05','X5 M X5M F95','X6 G06','X6 M X6M F96','X7 G07','XM G09','Z4 G29','i4 G26','i5 G60','i7','i7 G70','iX1 U11','iX2 U10'],from:2019,label:'Newer BMW M Sport'},
+ {shape:'bmw',make:'bmw',models:['1 Series','2 Series','3 Series','4 Series','5 Series','6 Series','7 Series','8 Series','X1','X2','X3','X4','X7','M2','M3','M4','M5','M8','M135i','M240i'],from:2019,needsYear:true,label:'Newer BMW M Sport'},
  {shape:'holden',make:'holden',models:['VF Commodore','Commodore'],from:2013,to:2017,label:'Holden VF Commodore'},
  {shape:'ford',make:'ford',models:['Falcon FG XR6'],from:2008,to:2014,label:'Ford Falcon FG XR'},
  // Falcon: FG from 2008, also used when the year is blank. Before that, the BA/BF wheel, which is also the 4 spoke example.
