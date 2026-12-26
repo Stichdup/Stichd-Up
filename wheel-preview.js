@@ -21,7 +21,15 @@ const PHOTOS=[
  {shape:'hilux',make:'toyota',models:['Hilux'],from:2025,needsYear:true,label:'New Toyota HiLux'},
  {shape:'landcruiser',make:'toyota',models:['Prado','Land Cruiser Prado'],from:2025,needsYear:true,label:'New Toyota Prado'},
  // The 2018 to 2024 Prado shape. Also used when a Prado owner leaves the year blank.
- {shape:'prado-older',make:'toyota',models:['Prado','Land Cruiser Prado'],from:2018,to:2024,label:'2018 to 2024 Toyota Prado style'}];
+ {shape:'prado-older',make:'toyota',models:['Prado','Land Cruiser Prado'],from:2018,to:2024,label:'2018 to 2024 Toyota Prado style'},
+ // Two AMG wheels: the design changed for 2019. With no year, C-Class and GLC get the older one.
+ {shape:'amg-c',make:'mercedes-benz',models:['C-Class','GLC'],from:2015,to:2018,label:'2015 to 2018 Mercedes-AMG'},
+ {shape:'amg',make:'mercedes-benz',models:['AMG GT'],from:2019,to:2023,label:'2019 to 2023 Mercedes-AMG'},
+ {shape:'amg-c',make:'mercedes-benz',models:['AMG GT'],from:2015,to:2018,label:'2015 to 2018 Mercedes-AMG'},
+ {shape:'amg',make:'mercedes-benz',models:['C-Class'],from:2019,to:2021,label:'2019 to 2023 Mercedes-AMG'},
+ {shape:'amg',make:'mercedes-benz',models:['AMG E53','AMG E63S'],from:2019,to:2020,label:'2019 to 2023 Mercedes-AMG'},
+ {shape:'amg',make:'mercedes-benz',models:['A-Class','CLA','GLC'],from:2019,to:2023,label:'2019 to 2023 Mercedes-AMG'},
+ {shape:'amg',make:'mercedes-benz',models:['GLA','GLB','GLE'],from:2020,to:2023,label:'2019 to 2023 Mercedes-AMG'}];
 // No photo for their car: the customer can switch between these two. The 4 spoke is the older Prado photo.
 const EXAMPLES=[['other','3 spoke'],['prado-older','4 spoke']];
 const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&p.models.includes(model)&&(year?year>=p.from&&year<=(p.to||9999):!p.needsYear));
