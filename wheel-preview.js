@@ -38,9 +38,9 @@ const PHOTOS=[
  {shape:'patrol',make:'nissan',models:['Patrol'],from:2012,label:'Nissan Patrol Y62'},
  {shape:'subaru-new',make:'subaru',from:2018,needsYear:true,label:'Newer Subaru'},
  {shape:'tesla',make:'tesla',label:'Tesla Model 3 and Model Y'},
- // Ranger: the newer wheel is also used when the year is blank.
- {shape:'ranger-new',make:'ford',models:['Ranger'],from:2022,label:'2022 on Ford Ranger'},
- {shape:'ranger-old',make:'ford',models:['Ranger'],from:2015,to:2021,label:'2015 to 2021 Ford Ranger'},
+ // Ranger and Everest: the newer wheel is also used when the year is blank.
+ {shape:'ranger-new',make:'ford',models:['Ranger','Everest'],from:2022,label:'2022 on Ford Ranger and Everest'},
+ {shape:'ranger-old',make:'ford',models:['Ranger','Everest'],from:2015,to:2021,label:'2015 to 2021 Ford Ranger and Everest'},
  {shape:'vw',make:'volkswagen',label:'Volkswagen Golf GTI'},
  {shape:'rav4-older',make:'toyota',models:['RAV4'],from:2013,to:2018,label:'2013 to 2018 Toyota RAV4'},
  {shape:'rav4-older',make:'toyota',models:['Camry'],from:2012,to:2017,label:'2012 to 2017 Toyota Camry style'},
