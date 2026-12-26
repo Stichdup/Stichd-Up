@@ -31,7 +31,8 @@ const PHOTOS=[
  {shape:'amg',make:'mercedes-benz',models:['A-Class','CLA','GLC'],from:2019,to:2023,label:'2019 to 2023 Mercedes-AMG'},
  {shape:'amg',make:'mercedes-benz',models:['GLA','GLB','GLE'],from:2020,to:2023,label:'2019 to 2023 Mercedes-AMG'},
  // Audi: one photo for every model and year.
- {shape:'audi',make:'audi',label:'Audi RS'}];
+ {shape:'audi',make:'audi',label:'Audi RS'},
+ {shape:'patrol',make:'nissan',models:['Patrol'],from:2012,label:'Nissan Patrol Y62'}];
 // No photo for their car: the customer can switch between these two.
 const EXAMPLES=[['other','3 spoke'],['other-4','4 spoke']];
 const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&(!p.models||p.models.includes(model))&&(year?year>=(p.from||0)&&year<=(p.to||9999):!p.needsYear));
