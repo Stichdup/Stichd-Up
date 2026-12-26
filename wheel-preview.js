@@ -65,7 +65,7 @@ const LEATHER_K=['leather','perf'],ALC_K=['nap','perfs'];
 const MATERIALS={
  'Genuine Leather':{k:LEATHER_K,c:{Black:'#2d2d2e',Grey:'#676163','Light Grey':'#979692',Brown:'#7f4e2d',Coffee:'#33261b',Beige:'#9f9b84','Wine Red':'#731c1e'}},
  'Premium Vegan Leather':{k:LEATHER_K,c:{Black:'#2d2d2e',White:'#ececec',Red:'#c13031',Blue:'#395bc7',Grey:'#676163',Brown:'#c07c59',Beige:'#dfddce',Orange:'#eb740b'}},
- 'Alcantara':{k:ALC_K,c:{Black:'#202028',Blue:'#2b48a9','Dark Green':'#2e423a','Dark Grey':'#343031',Red:'#e0242e'}},
+ 'Alcantara':{k:ALC_K,c:{Black:'#232326',Blue:'#2b48a9','Dark Green':'#2e423a','Dark Grey':'#343031',Red:'#e0242e'}},
  'Matte Carbon Fiber':{k:['matte'],c:{Black:'#59585b',Blue:'#4268c4',Red:'#dd4848'}},
  'Glossy Carbon Fiber':{k:['gloss'],c:{Black:'#1b1a19',Blue:'#1b46c0',Red:'#d51d22'}},
  'Forged Carbon Fiber':{k:['forged'],c:{'Forged Carbon':'#2a2a29'}}};
@@ -74,7 +74,7 @@ const THREAD={White:['#eeeae2'],Red:['#bd2b37'],Gold:['#d5ba54'],Blue:['#4563c4'
  'Black / Yellow / Red':GER,'Blue / White / Red':BWR,'Green / White / Red':ITA,'Grey / White / Red':GWR,'Light Blue / Dark Blue / Red':BBR,'Red / Orange / Yellow':ROY};
 const MARKER={
  Leather:{k:'leather',c:{Black:'#2e2e30',Red:'#c13134',Grey:'#686263',Blue:'#3a5bc8',Pink:'#c07493',Yellow:'#fce63e','Light Blue':'#4ba9e5',Green:'#8eab26',Purple:'#7c4687','Coffee Brown':'#33261b','Dark Green':'#0d5330','Wine Red':'#741c1e','Light Grey':'#989793',White:'#f6f2f3',Beige:'#bba68a',Brown:'#6d3912',Orange:'#fc7920'}},
- Alcantara:{k:'nap',c:{Black:'#222028',Red:'#e12830',Blue:'#2d49a9','Dark Green':'#30443c','Light Blue':'#6192c8','Dark Grey':'#343131',Yellow:'#f2cb34'}},
+ Alcantara:{k:'nap',c:{Black:'#232326',Red:'#e12830',Blue:'#2d49a9','Dark Green':'#30443c','Light Blue':'#6192c8','Dark Grey':'#343131',Yellow:'#f2cb34'}},
  Holo:{k:'grid',c:{Black:'#0b0b0c',Blue:'#3b75ea',Green:'#82c85e',Orange:'#f6602c',Purple:'#c65db1',Red:'#ec3b55',White:'#eeeeea',Yellow:'#f6d32b'}},
  Flag:{k:'tri',c:{'Blue-White-Red':BWR,'Black-Red-Yellow':GER,'Grey-White-Red':GWR,'Green-White-Red':ITA,'Red-Orange-Yellow':ROY,'BMW M':BBR}}};
 const SHINE={leather:.3,perf:.24,nap:.03,perfs:.03,gloss:.85,matte:.18,forged:.6};
@@ -89,8 +89,8 @@ function pat(id,k,c,z=1){
  if(k==='gloss'||k==='matte'){w=12;const a=shade(c,k==='gloss'?.3:.16),d=shade(c,parseInt(c.slice(3,5),16)-parseInt(c.slice(1,3),16)<-20||parseInt(c.slice(5),16)-parseInt(c.slice(3,5),16)>20?-.22:-.5);
   b=rect(d);for(let y=0;y<4;y++)for(let x=0;x<4;x++)if((x+y)%4<2)b+=`<rect x="${x*3}" y="${y*3}" width="3" height="3" fill="${(x+y)%4?a:shade(c,.1)}"/>`}
  else if(k==='forged'){b=rect('#151514');for(let i=0;i<120;i++){const x=+R(60),y=+R(60),g=['#4a4a48','#1b1b1a','#3a3a38','#434341'][i%4];b+=`<path d="M${x} ${y}l${R(13)} ${R(5)}l-${R(6)} ${R(11)}l-${R(9)} -${R(4)}z" fill="${g}"/>`}}
- else{b=rect(c);const soft=k==='nap'||k==='perfs',m=soft?170:60;
-  for(let i=0;i<m;i++){const l=soft?2.6:1.3;b+=`<path d="M${R(60)} ${R(60)}l${(r()*l*2-l).toFixed(1)} ${R(l)}" stroke="${i%2?'#fff':'#000'}" stroke-opacity="${soft?.16:.1}" stroke-width=".9"/>`}
+ else{const soft=k==='nap'||k==='perfs'; // Alcantara: svg() lays the colour and texture first, so this only adds the holes
+  if(!soft){b=rect(c);for(let i=0;i<60;i++)b+=`<path d="M${R(60)} ${R(60)}l${(r()*2.6-1.3).toFixed(1)} ${R(1.3)}" stroke="${i%2?'#fff':'#000'}" stroke-opacity=".1" stroke-width=".9"/>`}
   if(k[0]==='p')for(let y=0;y<10;y++)for(let x=0;x<5;x++)b+=`<circle cx="${x*12+(y%2?9:3)}" cy="${y*6+3}" r="1.5" fill="${parseInt(c.slice(3,5),16)<0x3a?'#000':shade(c,-.72)}"/><circle cx="${x*12+(y%2?9:3)}" cy="${y*6+3.9}" r="1.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".5"/>`}
  return `<pattern id="${id}" width="${w}" height="${w}" patternUnits="userSpaceOnUse" patternTransform="scale(${z})">${b}</pattern>`}
 
@@ -104,11 +104,13 @@ function slots(cx,y,T,c,wide=1){
 
 function svg(shape,T,D,st,th){
  const w=WHEELS[shape],tc=T.c,dc=D.c,file='/images/wheels/'+shape,[x,y,z]=w.box,p=w.parts,box=`x="${x}" y="${y}" width="${z}" height="${z}"`,Z=2.3;
- let h=`<defs>${pat('wp-pT',T.k,tc,Z)}${pat('wp-pD',D.k,dc,Z)}${st&&st[1]!=='tri'&&st[1]!=='grid'?pat('wp-pS',st[1],st[2],Z):''}<clipPath id="wp-cT"><path d="${p.top+p.bottom}"/></clipPath><clipPath id="wp-cD"><path d="${p.left+p.right}"/></clipPath><filter id="wp-sh" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="22"/></filter></defs>
+ // Alcantara texture, tiled across the wheel and clipped to the section
+ const nap=(k,c,d,clip)=>k!=='nap'&&k!=='perfs'?'':`<path d="${d}" fill="${c}"/><g clip-path="url(#${clip})">${[0,1,2,3,4,5,6,7,8].map(i=>`<image href="/images/wheels/nap.webp" x="${x+i%3*z/3}" y="${y+(i/3|0)*z/3}" width="${z/3}" height="${z/3}"/>`).join('')}</g>`;
+ let h=`<defs>${pat('wp-pT',T.k,tc,Z)}${pat('wp-pD',D.k,dc,Z)}${st&&st[1]!=='tri'&&st[1]!=='grid'?pat('wp-pS',st[1],st[2],Z):''}<clipPath id="wp-cT"><path d="${p.top+p.bottom}"/></clipPath><clipPath id="wp-cD"><path d="${p.left+p.right}"/></clipPath><clipPath id="wp-cS"><path d="${w.stripe}"/></clipPath><filter id="wp-sh" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="22"/></filter></defs>
  <path d="${w.outline}" transform="translate(0 26)" fill="#000" fill-opacity=".4" filter="url(#wp-sh)"/><image href="${file}.webp" ${box}/>
- <path d="${p.top+p.bottom}" fill="url(#wp-pT)"/><path d="${p.left+p.right}" fill="url(#wp-pD)"/>`;
+ ${nap(T.k,tc,p.top+p.bottom,'wp-cT')}${nap(D.k,dc,p.left+p.right,'wp-cD')}<path d="${p.top+p.bottom}" fill="url(#wp-pT)"/><path d="${p.left+p.right}" fill="url(#wp-pD)"/>`;
  const ys=w.stripe.match(/[\d.]+ [\d.]+/g).map(q=>+q.split(' ')[1]),top=Math.min(...ys);
- if(st)h+=st[1]==='grid'?slots(x+z/2,top,Math.max(...ys)-top,st[2]):st[1]==='tri'?w.thirds.map((d,i)=>`<path d="${d}" fill="${st[2][i]}"/>`).join(''):`<path d="${w.stripe}" fill="url(#wp-pS)"/>`;
+ if(st)h+=st[1]==='grid'?slots(x+z/2,top,Math.max(...ys)-top,st[2]):st[1]==='tri'?w.thirds.map((d,i)=>`<path d="${d}" fill="${st[2][i]}"/>`).join(''):nap(st[1],st[2],w.stripe,'wp-cS')+`<path d="${w.stripe}" fill="url(#wp-pS)"/>`;
  h+=`<image href="${file}-shade.webp" ${box}/><image href="${file}-shine.webp" ${box} clip-path="url(#wp-cT)" opacity="${SHINE[T.k]}"/><image href="${file}-shine.webp" ${box} clip-path="url(#wp-cD)" opacity="${SHINE[D.k]}"/>
  <path d="${w.seams.join('')}" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="5"/>`;
  if(st&&st[1]!=='grid')h+=`<path d="${w.stripe}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="4"/>`;
