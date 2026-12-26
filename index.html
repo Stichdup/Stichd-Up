@@ -1507,7 +1507,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
               <button class="cfg-marker-type"     data-type="Holo"      onclick="pickMarkerType(this)" id="marker-holo-btn">Holo</button>
               <button class="cfg-marker-type"     data-type="Flag"      onclick="pickMarkerType(this)">Flag</button>
             </div>
-            <div id="marker-holo-note" style="display:none;font-size:11px;color:var(--muted);margin-top:6px;">Hollow marker isn't available with Genuine Leather or Carbon Fibre.</div>
+            <div id="marker-holo-note" style="display:none;font-size:11px;color:var(--muted);margin-top:6px;">Hollow marker isn't available with Genuine Leather or Carbon Fibre on the top and bottom.</div>
             <!-- Colour/variant row — shown when type !== None -->
             <div class="cfg-marker-variants" id="marker-variants" style="display:none;margin-top:10px;"></div>
             <div class="cfg-selected-val" id="marker-label" style="margin-top:6px;">None</div>
@@ -2032,8 +2032,9 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     var topMat  = topRaw === 'Same as Sides' ? sideMat : topRaw;
     var isCarbon = topMat && topMat.indexOf('Carbon') !== -1;
 
-    /* Hollow centre marker isn't compatible with Genuine Leather or Carbon Fibre */
-    var blocksHollow = isCarbon || sideMat === 'Genuine Leather' || topMat === 'Genuine Leather';
+    /* The marker sits on the top section, so only the top & bottom material matters:
+       Hollow isn't compatible with Genuine Leather or Carbon Fibre there. Genuine Leather sides are fine. */
+    var blocksHollow = isCarbon || topMat === 'Genuine Leather';
     var holoBtn  = document.getElementById('marker-holo-btn');
     var holoNote = document.getElementById('marker-holo-note');
     if (holoBtn) {

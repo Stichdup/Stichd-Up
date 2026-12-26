@@ -9,6 +9,7 @@ const $=i=>document.getElementById(i);
 
 // ---------- which photo each model gets ----------
 // Model names match COMPATIBLE in index.html. from/to are years: a year outside them gets the example wheel.
+// No year entered still gets the photo, unless needsYear is set.
 // To add a wheel: put its photo set in /images/wheels, its outline in wheel-preview-data.js and its models here.
 const PHOTOS=[
  {shape:'subaru',make:'subaru',models:['Outback','Liberty','Legacy'],from:2015,to:2017,label:'2015 to 2017 Subaru Liberty and Outback'},
@@ -17,9 +18,9 @@ const PHOTOS=[
  {shape:'ford',make:'ford',models:['Falcon FG XR6','Falcon'],from:2008,to:2014,label:'Ford Falcon FG XR'},
  {shape:'porsche',make:'porsche',models:['911','991','718','Cayenne','Macan','Panamera','Taycan','718 Boxster','718 Cayman','718 Spyder'],from:2016,label:'Porsche'},
  {shape:'corolla',make:'toyota',models:['Corolla'],from:2019,label:'Toyota Corolla'},
- {shape:'hilux',make:'toyota',models:['Hilux'],from:2025,label:'New Toyota HiLux'},
+ {shape:'hilux',make:'toyota',models:['Hilux'],from:2025,needsYear:true,label:'New Toyota HiLux'},
  {shape:'landcruiser',make:'toyota',models:['Prado','Land Cruiser Prado'],from:2024,label:'New Toyota Prado'}];
-const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&p.models.includes(model)&&(!year||(year>=p.from&&year<=(p.to||9999))));
+const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&p.models.includes(model)&&(year?year>=p.from&&year<=(p.to||9999):!p.needsYear));
 
 // ---------- colours, matched to the supplier's swatches ----------
 // Names match MAT_COLORS, the stitching circles and MARKER_VARIANTS in index.html.
@@ -184,11 +185,14 @@ window.mountPreviewButton=function(){
 // Factory Look goes straight to the preview once a car is picked
 let waiting=false;
 window.previewFactoryLook=function(){
- if(val('v-make')&&(val('v-model')||$('v-model').options.length<2))return window.openWheelPreview();
- waiting=true;ask(val('v-make')?'v-model':'v-make','Factory Look set. Pick your car to see it on your wheel.')};
+ if(val('v-make')&&(val('v-model')||$('v-model').options.length<2)&&!yearMissing())return window.openWheelPreview();
+ waiting=true;val('v-make')&&val('v-model')?ask('v-year','Factory Look set. Pick your year to see the right wheel.'):ask(val('v-make')?'v-model':'v-make','Factory Look set. Pick your car to see it on your wheel.')};
 $('v-make').addEventListener('change',()=>{if(waiting&&val('v-make'))ask('v-model','Now pick your model.')});
-$('v-model').addEventListener('change',()=>{if(!waiting||!val('v-model'))return;waiting=false;
+const showFactory=()=>{waiting=false;
  // Only if the Factory Look is still what's chosen
- if(val('sel-side-col')==='Black-Perforated'&&STITCH_VAL==='Dark Grey')window.openWheelPreview()});
+ if(val('sel-side-col')==='Black-Perforated'&&STITCH_VAL==='Dark Grey')window.openWheelPreview()};
+const yearMissing=()=>!val('v-year')&&PHOTOS.some(p=>p.needsYear&&p.make===val('v-make')&&p.models.includes(val('v-model')));
+$('v-model').addEventListener('change',()=>{if(!waiting||!val('v-model'))return;if(yearMissing())ask('v-year','Pick your year to see the right wheel.');else showFactory()});
+$('v-year').addEventListener('change',()=>{if(waiting&&val('v-model'))showFactory()});
 build();
 })();
