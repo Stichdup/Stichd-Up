@@ -43,6 +43,7 @@ const PHOTOS=[
  {shape:'ranger-old',make:'ford',models:['Ranger','Everest'],from:2015,to:2021,label:'2015 to 2021 Ford Ranger and Everest'},
  {shape:'vw',make:'volkswagen',label:'Volkswagen Golf GTI'},
  {shape:'rav4-older',make:'toyota',models:['RAV4'],from:2013,to:2018,label:'2013 to 2018 Toyota RAV4'},
+ {shape:'rav4-older',make:'toyota',models:['Corolla'],from:2013,to:2018,label:'2013 to 2018 Toyota Corolla style'},
  {shape:'rav4-older',make:'toyota',models:['Camry'],from:2012,to:2017,label:'2012 to 2017 Toyota Camry style'},
  {shape:'honda',make:'honda',label:'Newer Honda'}];
 // No photo for their car: the customer can switch between these two.
