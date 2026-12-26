@@ -19,7 +19,9 @@ const PHOTOS=[
  {shape:'porsche',make:'porsche',models:['911','991','718','Cayenne','Macan','Panamera','Taycan','718 Boxster','718 Cayman','718 Spyder'],from:2016,label:'Porsche'},
  {shape:'corolla',make:'toyota',models:['Corolla'],from:2019,label:'Toyota Corolla'},
  {shape:'hilux',make:'toyota',models:['Hilux'],from:2025,needsYear:true,label:'New Toyota HiLux'},
- {shape:'landcruiser',make:'toyota',models:['Prado','Land Cruiser Prado'],from:2025,needsYear:true,label:'New Toyota Prado'}];
+ {shape:'landcruiser',make:'toyota',models:['Prado','Land Cruiser Prado'],from:2025,needsYear:true,label:'New Toyota Prado'},
+ // The 2018 to 2024 Prado shape. Also used when a Prado owner leaves the year blank.
+ {shape:'prado-older',make:'toyota',models:['Prado','Land Cruiser Prado'],from:2018,to:2024,label:'2018 to 2024 Toyota Prado style'}];
 const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&p.models.includes(model)&&(year?year>=p.from&&year<=(p.to||9999):!p.needsYear));
 
 // ---------- colours, matched to the supplier's swatches ----------
