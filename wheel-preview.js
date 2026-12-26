@@ -32,7 +32,9 @@ const PHOTOS=[
  {shape:'amg',make:'mercedes-benz',models:['GLA','GLB','GLE'],from:2020,to:2023,label:'2019 to 2023 Mercedes-AMG'},
  // Audi: one photo for every model and year.
  {shape:'audi',make:'audi',label:'Audi RS'},
- {shape:'patrol',make:'nissan',models:['Patrol'],from:2012,label:'Nissan Patrol Y62'}];
+ {shape:'patrol',make:'nissan',models:['Patrol'],from:2012,label:'Nissan Patrol Y62'},
+ {shape:'subaru-new',make:'subaru',from:2018,needsYear:true,label:'Newer Subaru'},
+ {shape:'tesla',make:'tesla',label:'Tesla Model 3 and Model Y'}];
 // No photo for their car: the customer can switch between these two.
 const EXAMPLES=[['other','3 spoke'],['other-4','4 spoke']];
 const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&(!p.models||p.models.includes(model))&&(year?year>=(p.from||0)&&year<=(p.to||9999):!p.needsYear));
@@ -223,7 +225,7 @@ $('v-make').addEventListener('change',()=>{if(waiting&&val('v-make'))ask('v-mode
 const showFactory=()=>{waiting=false;
  // Only if the Factory Look is still what's chosen
  if(val('sel-side-col')==='Black-Perforated'&&STITCH_VAL==='Dark Grey')window.openWheelPreview()};
-const yearMissing=()=>!val('v-year')&&PHOTOS.some(p=>p.needsYear&&p.make===val('v-make')&&p.models.includes(val('v-model')));
+const yearMissing=()=>!val('v-year')&&PHOTOS.some(p=>p.needsYear&&p.make===val('v-make')&&(!p.models||p.models.includes(val('v-model'))));
 $('v-model').addEventListener('change',()=>{if(!waiting||!val('v-model'))return;if(yearMissing())ask('v-year','Pick your year to see the right wheel.');else showFactory()});
 $('v-year').addEventListener('change',()=>{if(waiting&&val('v-model'))showFactory()});
 build();mountHint();
