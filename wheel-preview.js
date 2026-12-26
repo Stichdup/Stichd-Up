@@ -113,6 +113,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#paddle-yes-label,#pa
 const css=`
 .wp-open{width:100%;min-height:52px;margin-bottom:12px;padding:14px;border:2px solid var(--red);border-radius:var(--r);background:transparent;color:var(--white);font-family:var(--fb);font-size:15px;font-weight:700;cursor:pointer;transition:var(--e)}
 .wp-open:hover{background:var(--red-s)}
+.wp-hint{min-height:44px;max-width:210px;padding:6px 0;color:var(--white);font-family:var(--fb);font-size:14px;font-weight:600;line-height:1.35;text-align:center;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+@media(max-width:699px){.wp-hint{text-align:left}}
+.wp-hint:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .wp-note{margin-top:8px;padding:10px 14px;border:1px solid var(--red);border-radius:var(--r);background:var(--red-s);color:var(--white);font-size:14px;font-weight:600;line-height:1.4}
 #wp-dlg{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--bg-card);color:var(--white);font-family:var(--fb);overflow:auto;overscroll-behavior:contain}
 #wp-dlg::backdrop{background:rgba(0,0,0,.8)}
@@ -182,6 +185,12 @@ window.mountPreviewButton=function(){
  const b=document.createElement('button');b.type='button';b.id='wp-open';b.className='wp-open';b.textContent='Preview my wheel';b.onclick=window.openWheelPreview;
  submit.before(b);
  if(CFG_PRODUCT==='install'){b.style.marginTop='14px';b.style.marginBottom='0'}};
+// Hint beside the price, which stays in view while the options scroll. Tapping it jumps to the button.
+function mountHint(){
+ const b=document.createElement('button');b.type='button';b.className='wp-hint';b.textContent='Pick your specs, then scroll down to preview your wheel ↓';
+ b.onclick=()=>$('wp-open')?.scrollIntoView({block:'center',behavior:'smooth'});
+ $('cfg-price-badge').after(b)}
+
 // Factory Look goes straight to the preview once a car is picked
 let waiting=false;
 window.previewFactoryLook=function(){
@@ -194,5 +203,5 @@ const showFactory=()=>{waiting=false;
 const yearMissing=()=>!val('v-year')&&PHOTOS.some(p=>p.needsYear&&p.make===val('v-make')&&p.models.includes(val('v-model')));
 $('v-model').addEventListener('change',()=>{if(!waiting||!val('v-model'))return;if(yearMissing())ask('v-year','Pick your year to see the right wheel.');else showFactory()});
 $('v-year').addEventListener('change',()=>{if(waiting&&val('v-model'))showFactory()});
-build();
+build();mountHint();
 })();
