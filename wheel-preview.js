@@ -30,8 +30,8 @@ const PHOTOS=[
  {shape:'amg',make:'mercedes-benz',models:['AMG E53','AMG E63S'],from:2019,to:2020,label:'2019 to 2023 Mercedes-AMG'},
  {shape:'amg',make:'mercedes-benz',models:['A-Class','CLA','GLC'],from:2019,to:2023,label:'2019 to 2023 Mercedes-AMG'},
  {shape:'amg',make:'mercedes-benz',models:['GLA','GLB','GLE'],from:2020,to:2023,label:'2019 to 2023 Mercedes-AMG'}];
-// No photo for their car: the customer can switch between these two. The 4 spoke is the older Prado photo.
-const EXAMPLES=[['other','3 spoke'],['prado-older','4 spoke']];
+// No photo for their car: the customer can switch between these two.
+const EXAMPLES=[['other','3 spoke'],['other-4','4 spoke']];
 const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&p.models.includes(model)&&(year?year>=p.from&&year<=(p.to||9999):!p.needsYear));
 
 // ---------- colours, matched to the supplier's swatches ----------
