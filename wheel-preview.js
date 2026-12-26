@@ -22,6 +22,8 @@ const PHOTOS=[
  {shape:'landcruiser',make:'toyota',models:['Prado','Land Cruiser Prado'],from:2025,needsYear:true,label:'New Toyota Prado'},
  // The 2018 to 2024 Prado shape. Also used when a Prado owner leaves the year blank.
  {shape:'prado-older',make:'toyota',models:['Prado','Land Cruiser Prado'],from:2018,to:2024,label:'2018 to 2024 Toyota Prado style'}];
+// No photo for their car: the customer can switch between these two. The 4 spoke is the older Prado photo.
+const EXAMPLES=[['other','3 spoke'],['prado-older','4 spoke']];
 const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&p.models.includes(model)&&(year?year>=p.from&&year<=(p.to||9999):!p.needsYear));
 
 // ---------- colours, matched to the supplier's swatches ----------
@@ -125,10 +127,14 @@ const css=`
 #wp-dlg button:focus-visible,.wp-open:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .wp-stage{background:radial-gradient(circle at 50% 35%,#eceae5,#b4b4b0);color:#1c1d1e;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 14px;text-align:center}
 .wp-stage header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.wp-stage h2{font-family:var(--fh);font-weight:400;font-size:28px;line-height:1;letter-spacing:.01em}
+.wp-stage h2{text-align:left;font-family:var(--fh);font-weight:400;font-size:28px;line-height:1;letter-spacing:.01em}
 #wp-x{min-height:44px;padding:6px 16px;border:1px solid #1c1d1e;border-radius:var(--r);color:#1c1d1e;font-size:15px;font-weight:600}
 #wp-dlg #wp-x:focus-visible{outline-color:#1c1d1e}
-#wp-wheel{display:block;width:100%;height:min(92vw,50vh);margin:8px auto}
+#wp-wheel{display:block;width:100%;height:min(92vw,46vh);margin:8px auto}
+#wp-spokes{display:flex;justify-content:center;gap:8px;margin:0 0 10px}#wp-spokes[hidden]{display:none}
+#wp-spokes button{min-height:44px;padding:6px 20px;border:1px solid #1c1d1e;border-radius:var(--r);color:#1c1d1e;font-size:15px;font-weight:600}
+#wp-spokes [aria-pressed=true]{background:#1c1d1e;color:#fff}
+#wp-dlg #wp-spokes button:focus-visible{outline-color:#1c1d1e}
 #wp-label{display:inline-block;padding:5px 12px;border-radius:6px;background:#1c1d1e;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
 .wp-info{padding:18px 16px 14px}
 #wp-spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;font-size:15px;line-height:1.45}
@@ -145,15 +151,16 @@ function build(){
  const st=document.createElement('style');st.textContent=css;document.head.append(st);
  D=document.createElement('dialog');D.id='wp-dlg';D.setAttribute('aria-labelledby','wp-title');
  D.innerHTML=`<section class="wp-stage"><header><h2 id="wp-title">Your wheel preview</h2><button type="button" id="wp-x">Close</button></header>
- <svg id="wp-wheel" role="img" aria-label="Steering wheel wrapped in your chosen specs"></svg><p id="wp-label"></p></section>
+ <svg id="wp-wheel" role="img" aria-label="Steering wheel wrapped in your chosen specs"></svg><div id="wp-spokes" role="group" aria-label="Example wheel shape" hidden>${EXAMPLES.map(([k,n])=>`<button type="button" data-shape="${k}">${n}</button>`).join('')}</div><p id="wp-label"></p></section>
  <section class="wp-info"><dl id="wp-spec"></dl><p>This is a preview only. Colours are approximate, so your finished wrap will look a little different. Stichd Up is independent and not affiliated with any car maker.</p></section>
  <div class="wp-foot"><div class="wp-buy"><span id="wp-kit"></span><strong id="wp-price"></strong></div><button type="button" id="wp-back">Change specs</button><button type="button" id="wp-cart">Continue to cart</button></div>`;
  document.body.append(D);
+ $('wp-spokes').onclick=e=>{const b=e.target.closest('button');if(b){example=b.dataset.shape;draw()}};
  $('wp-x').onclick=$('wp-back').onclick=()=>D.close();
  $('wp-cart').onclick=toCart;
  // Escape should close the preview only, not the configurator behind it
  D.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()})}
-let data;
+let data,example=EXAMPLES[0][0],draw=()=>{};
 const loadData=()=>data||(data=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/wheel-preview-data.js';s.onload=ok;s.onerror=()=>{data=null;s.remove();no()};document.head.append(s)}));
 
 window.openWheelPreview=async function(){
@@ -163,9 +170,12 @@ window.openWheelPreview=async function(){
  if(!c.topCol)return ask('sel-top-col','Choose a top and bottom colour to see your preview.');
  try{await loadData()}catch{return ask('wp-open',"The preview couldn't load. You can still order as normal.")}
  const p=findPhoto(c.make,c.model,c.year),[type,name]=c.marker.split(' - '),M=MARKER[type],mc=M&&M.c[name];
- const[box,art]=svg(p?p.shape:'other',part(c.topMat,c.topCol),part(c.sideMat,c.sideCol),mc?[name,M.k,mc]:null,THREAD[c.stitch]||THREAD.White);
- $('wp-wheel').setAttribute('viewBox',box);$('wp-wheel').innerHTML=art;
- $('wp-label').textContent=p?p.label+' wheel shown. Yours may look different':'Example wheel only, not your car';
+ draw=()=>{
+  const[box,art]=svg(p?p.shape:example,part(c.topMat,c.topCol),part(c.sideMat,c.sideCol),mc?[name,M.k,mc]:null,THREAD[c.stitch]||THREAD.White);
+  $('wp-wheel').setAttribute('viewBox',box);$('wp-wheel').innerHTML=art;
+  for(const b of $('wp-spokes').children)b.setAttribute('aria-pressed',b.dataset.shape===example)};
+ draw();$('wp-spokes').hidden=!!p;
+ $('wp-label').textContent=p?p.label+' wheel shown. Yours may look different':'Example wheels only, not your car';
  const rows=[['Car',[c.makeName,c.model,c.year||''].filter(Boolean).join(' ')||'Not chosen yet'],['Top and bottom',partName(c.topMat,c.topCol)],['Sides',partName(c.sideMat,c.sideCol)],['Stitching',c.stitch],['Marker',name?type+', '+name:'None'],['Paddle shifters',c.paddle||'Not answered yet']];
  $('wp-spec').replaceChildren(...rows.flatMap(([a,b])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;return[t,d]}));
  $('wp-kit').textContent=CFG_PRODUCT==='install'?'Pro install':'DIY kit';
