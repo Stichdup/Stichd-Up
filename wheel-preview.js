@@ -106,7 +106,7 @@ function ask(id,msg){
  noteEl.scrollIntoView({block:'center',behavior:'smooth'});
  if(el.matches('select,input'))el.focus({preventScroll:true})}
 const clearNote=()=>{noteEl?.remove();noteEl=null};
-document.addEventListener('change',clearNote);
+document.addEventListener('change',clearNote,true); // capture, so a hint added by the same change stays
 document.addEventListener('click',e=>{if(e.target.closest('#paddle-yes-label,#paddle-no-label,#cfg-cta-area label'))clearNote()});
 
 // ---------- the preview window ----------
