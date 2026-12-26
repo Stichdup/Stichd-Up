@@ -378,7 +378,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     .fi.open .fico{border-color:var(--red);background:var(--red-s);}
     .fi.open .fico svg{stroke:var(--red);transform:rotate(45deg);}
     .fa{max-height:0;overflow:hidden;transition:max-height .38s ease,padding .3s ease;}
-    .fi.open .fa{max-height:240px;padding-bottom:18px;}
+    .fi.open .fa{max-height:900px;padding-bottom:18px;}
     .fa p{font-size:15px;color:var(--muted);line-height:1.7;}
 
     /* Contact */
@@ -546,6 +546,50 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     .startbtns button{flex:1 1 150px;padding:13px 16px;border-radius:var(--r);font-size:14px;font-weight:700;border:1px solid var(--red-b);color:var(--white);background:transparent;transition:var(--e);min-height:46px;}
     .startbtns button.pri{background:var(--red);color:#fff;border-color:var(--red);}
     .startbtns button:hover{border-color:var(--red);}
+    #products{scroll-margin-top:56px;}
+    #start{scroll-margin-top:108px;}
+    .fit-chosen{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:16px;font-weight:600;}
+    .fit-chosen a{color:var(--red);text-decoration:underline;padding:10px 0;}
+    .pick-note{display:flex;align-items:center;gap:14px;max-width:640px;line-height:1.45;font-weight:600;border:1px solid var(--red);background:var(--red-s);border-radius:var(--r);padding:14px 16px;margin-bottom:20px;}
+    .pick-note img{width:64px;height:64px;flex:none;object-fit:cover;object-position:center 30%;border-radius:8px;}
+    .hero .hctas{margin-bottom:0;}
+    .hero .ht{margin-bottom:14px;}
+    .hero .hs{margin-bottom:18px;line-height:1.5;}
+    @media(max-width:767px){.hero .badge{margin-bottom:12px!important;}.hero .hs{font-size:16px;}}
+    .flink{margin-top:18px;font-size:15px;color:#f0ede8;}
+    .flink a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0;}
+    .pg2 .pi{height:auto;aspect-ratio:16/10;}
+    .pg2 .pprice{margin-bottom:4px;}
+    .pmore{margin-top:6px;font-size:14px;color:var(--muted);}
+    .pmore summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--white);}
+    .pmore p{line-height:1.6;}
+    .sprice{font-size:20px;font-weight:600;margin:-6px 0 14px;}
+    .startcard{display:flex;flex-direction:column;}
+    .startbtns{margin-top:auto;}
+    #start .startbtns{flex:none;}
+    #start .sprice{margin-top:auto;}
+    @media(max-width:639px){
+      .pg2 .pc{position:relative;}
+      .pg2 .pi{position:absolute;left:0;top:0;width:112px;height:148px;aspect-ratio:auto;border-radius:0 0 var(--r) 0;}
+      .pg2 .pbadge{display:none;}
+      .pg2 .pb{padding:14px 16px 4px;}
+      .pg2 .ptitle,.pg2 .pprice,.pg2 .pdesc{margin-left:112px;}
+      .pg2 .ptitle{margin-bottom:2px;line-height:1.1;}
+      .pg2 .pprice{font-size:17px;}
+      .pg2 .pdesc{line-height:1.45;min-height:68px;margin-bottom:12px;}
+      .pg2 .pbtn{padding:12px;min-height:48px;}
+      .pmore{margin-top:0;}
+    }
+    @media(max-width:767px){
+      .startgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
+      #start .startcard{padding:14px;}
+      #start .startimg{margin:-14px -14px 14px;aspect-ratio:1/1;}
+      #start .startcard h3{font-size:26px;}
+      #start .startcard p{font-size:14px;line-height:1.45;}
+      #start .startbtns button{flex:1 1 100%;padding:12px 6px;}
+    }
+    .fit-chosen[hidden],.pick-note[hidden]{display:none;}
+    #start .startimg{aspect-ratio:16/10;}
     .ownergrid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;}
     @media(min-width:768px){.ownergrid{grid-template-columns:1fr 1fr;gap:48px;}}
     .ownerimg{border-radius:var(--rl);overflow:hidden;border:1px solid var(--border);aspect-ratio:4/5;max-width:480px;width:100%;}
@@ -637,8 +681,8 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
             Customise Now
             <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a href="#start" class="ghost">Factory Look in 1 Click</a>
         </div>
+        <p class="flink rv d3">Not sure what to pick? <a href="#products" data-factory>See the Factory Look</a></p>
       </div>
     </div>
   </section>
@@ -685,10 +729,11 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
   <!-- PRODUCTS -->
   <section class="sec" id="products" style="padding-top:52px;">
     <div class="w">
-      <span class="tag rv">Shop</span>
-      <h2 class="h2 rv d1" style="margin-bottom:8px;">Choose Your Upgrade</h2>
-      <p class="sub rv d2" style="margin-bottom:28px;">Same premium materials either way. Pick how you want it fitted.</p>
-      <div class="pg">
+      <span class="tag rv">Step 1 of 2</span>
+      <h2 class="h2 rv d1" style="margin-bottom:8px;">How do you want it fitted?</h2>
+      <p class="sub rv d2" style="margin-bottom:28px;">Same premium materials either way.</p>
+      <p class="pick-note" id="pick-note" role="status" hidden><img src="/images/factory-look.jpg" alt="" loading="lazy" /><span>Factory Look selected: black leather, perforated sides, dark grey stitching. Now choose how you want it fitted.</span></p>
+      <div class="pg pg2">
 
         <!-- SHOPIFY: data-shopify-product-id="{{ product.id }}" -->
         <div class="pc rv">
@@ -697,44 +742,43 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
             <span class="pbadge">Most Popular</span>
           </div>
           <div class="pb">
-            <div class="ptitle">Pro Install</div>
-            <div class="pdesc">We come to you. Your wrap handcrafted to your exact spec and professionally fitted at your door in 1–2 hours — anywhere in Melbourne metro. No tools, no stress, guaranteed finish.</div>
-            <ul class="plist">
+            <div class="ptitle">Professional Mobile Install</div>
+            <div class="pprice">$340 – $430 <small>AUD</small></div>
+            <div class="pdesc">We come to you and fit it in 1–2 hours. Melbourne metro.</div>
+            <!-- SHOPIFY: form action="/cart/add" input name="id" value="{{ variant.id }}" -->
+            <button class="pbtn" onclick="chooseFit('install')">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Choose Mobile Install
+            </button>
+            <details class="pmore"><summary>What's included</summary><p>We come to you. Your wrap handcrafted to your exact spec and professionally fitted at your door in 1–2 hours — anywhere in Melbourne metro. No tools, no stress, guaranteed finish.</p><ul class="plist">
               <li>Mobile fitting at your home, work, or anywhere in Melbourne metro</li>
               <li>Your choice of material, colour, stitching, top insert, side handles &amp; marker</li>
               <li>Professional installation by an experienced fitter</li>
               <li>1–2 hour appointment — you don't touch a thing</li>
               <li>Booking link sent via email after checkout</li>
-            </ul>
-            <div class="pprice">$340 – $430 <small>AUD</small></div>
-            <!-- SHOPIFY: form action="/cart/add" input name="id" value="{{ variant.id }}" -->
-            <button class="pbtn" onclick="openConfigurator('install')">
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              Customise &amp; Book
-            </button>
+            </ul></details>
           </div>
         </div>
 
         <div class="pc rv d1">
           <div class="pi">
             <img src="/images/product-diy.jpg" alt="Fitting a STICHD UP wrap by hand, stitching it onto the steering wheel" loading="lazy" />
-            <span class="pbadge" style="background:#2a2a2a;">DIY Kit</span>
           </div>
           <div class="pb">
-            <div class="ptitle">DIY Kit</div>
-            <div class="pdesc">All the same premium materials as our professional install, pre-cut and stitched to your vehicle's exact dimensions. If you can follow instructions and have 2–3 hours, you can do this yourself — and we're on call the whole time.</div>
-            <ul class="plist">
+            <div class="ptitle">DIY Install Kit</div>
+            <div class="pprice">$145 – $260 <small>AUD</small></div>
+            <div class="pdesc">We post it, you stitch it on in 2–3 hours. Free shipping Australia-wide.</div>
+            <button class="pbtn pbtn-g" onclick="chooseFit('diy')">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Choose DIY Kit
+            </button>
+            <details class="pmore"><summary>What's included</summary><p>All the same premium materials as our professional install, pre-cut and stitched to your vehicle's exact dimensions. If you can follow instructions and have 2–3 hours, you can do this yourself — and we're on call the whole time.</p><ul class="plist">
               <li>Custom wrap pre-cut to your steering wheel's exact dimensions</li>
               <li>Your choice of material, colour, stitching, top insert, side handles &amp; marker</li>
               <li>Full step-by-step printed and digital instructions</li>
               <li>Live remote support via phone or video call during installation</li>
               <li>Free shipping anywhere in Australia — 10–14 business days. International on request.</li>
-            </ul>
-            <div class="pprice">$145 – $260 <small>AUD</small></div>
-            <button class="pbtn pbtn-g" onclick="openConfigurator('diy')">
-              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              Customise &amp; Order Kit
-            </button>
+            </ul></details>
           </div>
         </div>
 
@@ -747,27 +791,27 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     </div>
   </section>
   <!-- START CARDS -->
-  <section class="sec" id="start" style="padding-top:8px;">
+  <section class="sec" id="start" style="padding-top:8px;" hidden>
     <div class="w">
-      <span class="tag rv">Customiser · Step 1</span>
-      <h2 class="h2 rv d1" style="margin-bottom:8px;">How do you want to start?</h2>
-      <p class="sub rv d2">Just restoring a worn wheel? Skip the design choices.</p>
+      <span class="tag rv">Step 2 of 2</span>
+      <h2 class="h2 rv d1" style="margin-bottom:8px;">Pick your style</h2>
+      <p class="fit-chosen"><span id="fit-chosen"></span><a href="#products">Change</a></p>
       <div class="startgrid">
         <div class="startcard hl rv">
           <div class="startimg"><img src="/images/factory-look.jpg" alt="Factory look steering wheel restoration" loading="lazy" /></div>
-          <h3>Get the Factory Look</h3>
-          <p>Unsure which design to get? A look that suits any interior. Genuine smooth leather top and bottom, genuine perforated leather sides, dark grey stitching.</p>          <div class="startbtns">
-            <button type="button" class="pri" onclick="openConfigurator('install');setOEM();">Factory Look · Pro Install</button>
-            <button type="button" onclick="openConfigurator('diy');setOEM();">Factory Look · DIY Kit</button>
+          <h3>Factory Look</h3>
+          <p>Black leather, like original. We've picked everything, just tell us your car.</p>
+          <div class="sprice" id="price-factory"></div>          <div class="startbtns">
+            <button type="button" class="pri" onclick="openConfigurator(FIT);setOEM();">Get This Look</button>
           </div>
         </div>
         <div class="startcard rv d1">
           <div class="startimg"><img src="/images/design-own.jpg" alt="Custom two-tone leather steering wheel with yellow stitching" loading="lazy" /></div>
           <h3>Design My Own</h3>
-          <p>Choose material, colours, stitching and markers.</p>
+          <p>Choose your materials, colours, stitching and markers.</p>
+          <div class="sprice" id="price-design"></div>
           <div class="startbtns">
-            <button type="button" class="pri" onclick="openConfigurator('install')">Design · Pro Install</button>
-            <button type="button" onclick="openConfigurator('diy')">Design · DIY Kit</button>
+            <button type="button" class="pri" onclick="openConfigurator(FIT)">Start Designing</button>
           </div>
         </div>
       </div>
@@ -836,7 +880,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
 
       <div class="subb rv" style="margin-top:48px;">
         <div style="font-family:var(--fh);font-size:24px;letter-spacing:.01em;margin-bottom:8px;">Want the STICHD UP look but want to install it yourself?</div>
-        <p style="color:var(--muted);font-size:14px;line-height:1.65;margin-bottom:18px;max-width:600px;">Our DIY kits include everything you need with clear step-by-step instructions. No prior experience is required. With the addition of a few basic tools, in about two hours, you can get the same clean, professional finish as our expert installs.</p>
+        <p style="color:var(--muted);font-size:14px;line-height:1.65;margin-bottom:18px;max-width:600px;">Our DIY kits include everything you need with clear step-by-step instructions. No prior experience is required. With the addition of a few basic tools, in 2–3 hours, you can get the same clean, professional finish as our expert installs.</p>
         <a href="#products" class="sec-cta">
           Shop DIY Kits
           <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -1092,7 +1136,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       <div class="fl">
         <div class="fi">
           <button class="fq" onclick="faq(this)">What materials can I choose from?<span class="fico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-          <div class="fa"><p>Genuine leather, premium vegan leather, and Alcantara — plus Matte, Glossy, and Forged Carbon options for the top and bottom. Each is available across multiple colours with custom stitching. Every combination is available.</p></div>
+          <div class="fa"><p>Genuine leather, premium vegan leather, and Alcantara — plus Matte, Glossy, and Forged Carbon options for the top and bottom. Each is available across multiple colours with custom stitching. Most combinations are available, and the customiser shows what works together.</p></div>
         </div>
         <div class="fi">
           <button class="fq" onclick="faq(this)">Will it affect my heated steering wheel?<span class="fico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
@@ -1101,6 +1145,10 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
         <div class="fi">
           <button class="fq" onclick="faq(this)">How long does professional installation take?<span class="fico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
           <div class="fa"><p>1 to 2 hours at your location. We cover all Melbourne metro areas — you pick a time that works for you and we come to you. No need to drop your car anywhere.</p></div>
+        </div>
+        <div class="fi">
+          <button class="fq" onclick="faq(this)">Is it hard to fit a DIY kit?<span class="fico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+          <div class="fa"><p>No, you don't need any experience. Your wrap comes pre-cut for your wheel, and you stitch it on by hand with no glue. Allow 2–3 hours, as the stitching takes some patience. You'll get a step-by-step video and written instructions, plus help by phone or video call if you get stuck. Rather not do it yourself? If you're in Melbourne, we can come to you and fit it.</p></div>
         </div>
         <div class="fi">
           <button class="fq" onclick="faq(this)">How long until my order is ready?<span class="fico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
@@ -1117,6 +1165,10 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
         <div class="fi">
           <button class="fq" onclick="faq(this)">How do I care for my wrap?<span class="fico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
           <div class="fa"><p>For genuine leather and vegan leather, wipe down with a soft damp cloth and avoid harsh chemicals. Alcantara benefits from an occasional gentle brush with a soft bristle brush to maintain its texture. We provide care instructions with every order.</p></div>
+        </div>
+        <div class="fi">
+          <button class="fq" onclick="faq(this)">Why not just buy a cheaper wrap online?<span class="fico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
+          <div class="fa"><p>We get asked to fit wraps people bought cheaper online, thinking they'd scored a bargain. In our experience, we see the same problems almost every time: they're loose, they don't tuck in or sit properly on the wheel, and the stitching can fray or break.</p><p style="margin-top:10px;">We're all about attention to detail. We care that your wrap fits right and looks good, so here's what you get with us:</p><p style="margin-top:10px;"><strong>Fit:</strong> your wrap is pre-cut for your car's wheel, not one size fits all.</p><p style="margin-top:10px;"><strong>Materials:</strong> you choose genuine leather, genuine Alcantara or vegan leather, and we're clear about which one you're getting.</p><p style="margin-top:10px;"><strong>Warranty:</strong> 18 months on stitching, materials and workmanship. If something's covered, we repair or replace it.</p><p style="margin-top:10px;"><strong>Local help:</strong> you deal directly with us in Melbourne, with phone or video support while you fit your kit. Or we can come to you and fit it, anywhere in Melbourne metro.</p></div>
         </div>
         <div class="fi">
           <button class="fq" onclick="faq(this)">What does the 18-month warranty cover?<span class="fico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
@@ -1171,8 +1223,8 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
             <label class="fl2" for="f-service">What are you after?</label>
             <select class="fs" id="f-service">
               <option value="">Select an option</option>
-              <option value="pro">Professional Installation</option>
-              <option value="diy">DIY Kit</option>
+              <option value="pro">Professional Mobile Install</option>
+              <option value="diy">DIY Install Kit</option>
               <option value="q">Custom Quote</option>
             </select>
           </div>
@@ -1941,7 +1993,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
   function openConfigurator(product) {
     CFG_PRODUCT = product || 'diy';
     var _pi=document.getElementById('cfg-preview-img'); if(_pi) _pi.src='/images/wrap-after.jpg';
-    document.getElementById('cfg-title').textContent = product==='install' ? 'Book Professional Installation' : 'Customise Your DIY Kit';
+    document.getElementById('cfg-title').textContent = product==='install' ? 'Book Professional Mobile Install' : 'Customise Your DIY Install Kit';
     document.getElementById('cfg-overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
     cfgUpdate();
@@ -1955,6 +2007,34 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
   document.getElementById('cfg-overlay').addEventListener('click', function(e){ if(e.target===this)closeCfg(); });
   document.getElementById('cfg-overlay').addEventListener('touchmove', function(e){ if(e.target===this)e.preventDefault(); }, {passive:false});
   document.addEventListener('keydown', function(e){ if(e.key==='Escape')closeCfg(); });
+
+  /* ═══ TWO-STEP START: fitting first, then style ═══ */
+  var FIT = 'diy', WANTS_FACTORY = false;
+  function setWantsFactory(on) {
+    WANTS_FACTORY = on;
+    document.getElementById('pick-note').hidden = !on;
+  }
+  function chooseFit(fit) {
+    FIT = fit;
+    document.getElementById('fit-chosen').textContent = fit==='install' ? 'Fitting: Professional Mobile Install' : 'Fitting: DIY Install Kit';
+    /* Factory Look is genuine leather, so its price comes from the same table as the configurator */
+    var prices = fit==='install' ? INSTALL_PRICE : DIY_PRICE;
+    document.getElementById('price-factory').textContent = '$' + prices[MAT_RANK['Genuine Leather']];
+    document.getElementById('price-design').textContent = '$' + prices[1] + ' – $' + prices[3];
+    var step2 = document.getElementById('start');
+    step2.hidden = false;
+    /* Came from the "Factory Look in 1 Click" button, so the style is already picked */
+    if (WANTS_FACTORY) { setWantsFactory(false); openConfigurator(fit); setOEM(); return; }
+    step2.scrollIntoView();
+  }
+  document.querySelectorAll('a[href="#products"]').forEach(function(a){
+    a.addEventListener('click', function(){ setWantsFactory(a.hasAttribute('data-factory')); });
+  });
+  /* Shop page buttons arrive as /?product=install or /?product=diy, so go straight to step 2 */
+  window.addEventListener('load', function(){
+    var fromShop = new URLSearchParams(window.location.search).get('product');
+    if (fromShop === 'install' || fromShop === 'diy') chooseFit(fromShop);
+  });
 
   /* ═══ OEM PRESET ═══ */
   function setOEM() {

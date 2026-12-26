@@ -305,8 +305,10 @@
   function getProductMode(product) {
     var title = (product.title || '').toLowerCase();
     var tags  = (product.tags || []).join(' ').toLowerCase();
+    /* DIY first, so a product called "DIY Install Kit" isn't mistaken for the mobile install */
+    if (title.indexOf('diy') !== -1) return 'diy';
     if (title.indexOf('install') !== -1 || tags.indexOf('install') !== -1) return 'install';
-    if (title.indexOf('diy') !== -1 || tags.indexOf('diy') !== -1) return 'diy';
+    if (tags.indexOf('diy') !== -1) return 'diy';
     return null; /* Open main page */
   }
 
@@ -315,7 +317,7 @@
     if (mode) {
       window.location.href = '/?product=' + mode;
     } else {
-      window.location.href = '/';
+      window.location.href = '/#products';
     }
   }
 
