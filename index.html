@@ -217,7 +217,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     .tb{font-size:14px;color:var(--muted);line-height:1.6;position:relative;z-index:1;}
 
     /* Before/After */
-    .ba-wrap{position:relative;border-radius:var(--rl);overflow:hidden;border:1px solid var(--border);box-shadow:0 0 60px rgba(230,57,70,.1);touch-action:none;cursor:col-resize;user-select:none;max-width:540px;margin:0 auto;}
+    .ba-wrap{position:relative;border-radius:var(--rl);overflow:hidden;border:1px solid var(--border);box-shadow:0 0 60px rgba(230,57,70,.1);touch-action:pan-y;cursor:col-resize;user-select:none;max-width:540px;margin:0 auto;}
     .ba-after{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 50%;}
     /* before image: identical size to after, sits on top, clipped by inset() */
     .ba-before{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;clip-path:inset(0 50% 0 0);}
@@ -655,6 +655,33 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     </div>
   </div>
 
+  <!-- BEFORE / AFTER -->
+  <section class="sec" id="ba">
+    <div class="w">
+      <div style="margin-bottom:36px;">
+        <span class="tag rv">The Difference</span>
+        <h2 class="h2 rv d1">See it for yourself</h2>
+        <p class="sub rv d2">A wrap doesn't just change how your wheel looks — it changes how it feels every time you drive. Drag to compare.</p>
+      </div>
+      <div class="ba-wrap rv" id="ba-wrap">
+        <img class="ba-after" src="/images/wrap-after.jpg" alt="After wrap" />
+        <img class="ba-before" id="ba-before" src="/images/wrap-before.jpg" alt="Before wrap" />
+        <div class="ba-line" id="ba-line" style="left:50%">
+          <div class="ba-knob">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </div>
+        </div>
+        <div class="ba-hint">← Drag to compare →</div>
+        <span class="ba-lb ba-lb-b">Before</span>
+        <span class="ba-lb ba-lb-a">After</span>
+      </div>
+      <a href="#products" class="sec-cta rv">
+        Get This For Your Car
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
   <!-- PRODUCTS -->
   <section class="sec" id="products" style="padding-top:52px;">
     <div class="w">
@@ -901,34 +928,6 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       </a>
     </div>
   </div>
-
-  <!-- BEFORE / AFTER -->
-  <section class="sec" id="ba">
-    <div class="w">
-      <div style="margin-bottom:36px;">
-        <span class="tag rv">The Difference</span>
-        <h2 class="h2 rv d1">See it for yourself</h2>
-        <p class="sub rv d2">A wrap doesn't just change how your wheel looks — it changes how it feels every time you drive. Drag to compare.</p>
-      </div>
-      <div class="ba-wrap rv" id="ba-wrap">
-        <img class="ba-after" src="/images/wrap-after.jpg" alt="After wrap" />
-        <img class="ba-before" id="ba-before" src="/images/wrap-before.jpg" alt="Before wrap" />
-        <div class="ba-line" id="ba-line" style="left:50%">
-          <div class="ba-knob">
-            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </div>
-        </div>
-        <div class="ba-hint">← Drag to compare →</div>
-        <span class="ba-lb ba-lb-b">Before</span>
-        <span class="ba-lb ba-lb-a">After</span>
-      </div>
-      <a href="#products" class="sec-cta rv">
-        Get This For Your Car
-        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </section>
-
 
   <!-- MATERIALS -->
   <section class="sec" style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);" id="materials">
@@ -1282,6 +1281,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       wrap.addEventListener('touchstart',  e => { drag = true;  sp(e.touches[0].clientX); }, { passive: true });
       window.addEventListener('touchmove', e => { if (drag) sp(e.touches[0].clientX); },     { passive: true });
       window.addEventListener('touchend',  () => { drag = false; });
+      window.addEventListener('touchcancel', () => { drag = false; });
     })();
 
     /* FAQ */
