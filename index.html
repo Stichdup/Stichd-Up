@@ -217,7 +217,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     .tb{font-size:14px;color:var(--muted);line-height:1.6;position:relative;z-index:1;}
 
     /* Before/After */
-    .ba-wrap{position:relative;border-radius:var(--rl);overflow:hidden;border:1px solid var(--border);box-shadow:0 0 60px rgba(230,57,70,.1);touch-action:none;cursor:col-resize;user-select:none;max-width:540px;margin:0 auto;}
+    .ba-wrap{position:relative;border-radius:var(--rl);overflow:hidden;border:1px solid var(--border);box-shadow:0 0 60px rgba(230,57,70,.1);touch-action:pan-y;cursor:col-resize;user-select:none;max-width:540px;margin:0 auto;}
     .ba-after{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 50%;}
     /* before image: identical size to after, sits on top, clipped by inset() */
     .ba-before{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;clip-path:inset(0 50% 0 0);}
@@ -655,6 +655,33 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     </div>
   </div>
 
+  <!-- BEFORE / AFTER -->
+  <section class="sec" id="ba">
+    <div class="w">
+      <div style="margin-bottom:36px;">
+        <span class="tag rv">The Difference</span>
+        <h2 class="h2 rv d1">See it for yourself</h2>
+        <p class="sub rv d2">A wrap doesn't just change how your wheel looks — it changes how it feels every time you drive. Drag to compare.</p>
+      </div>
+      <div class="ba-wrap rv" id="ba-wrap">
+        <img class="ba-after" src="/images/wrap-after.jpg" alt="After wrap" />
+        <img class="ba-before" id="ba-before" src="/images/wrap-before.jpg" alt="Before wrap" />
+        <div class="ba-line" id="ba-line" style="left:50%">
+          <div class="ba-knob">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </div>
+        </div>
+        <div class="ba-hint">← Drag to compare →</div>
+        <span class="ba-lb ba-lb-b">Before</span>
+        <span class="ba-lb ba-lb-a">After</span>
+      </div>
+      <a href="#products" class="sec-cta rv">
+        Get This For Your Car
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
   <!-- PRODUCTS -->
   <section class="sec" id="products" style="padding-top:52px;">
     <div class="w">
@@ -901,34 +928,6 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       </a>
     </div>
   </div>
-
-  <!-- BEFORE / AFTER -->
-  <section class="sec" id="ba">
-    <div class="w">
-      <div style="margin-bottom:36px;">
-        <span class="tag rv">The Difference</span>
-        <h2 class="h2 rv d1">See it for yourself</h2>
-        <p class="sub rv d2">A wrap doesn't just change how your wheel looks — it changes how it feels every time you drive. Drag to compare.</p>
-      </div>
-      <div class="ba-wrap rv" id="ba-wrap">
-        <img class="ba-after" src="/images/wrap-after.jpg" alt="After wrap" />
-        <img class="ba-before" id="ba-before" src="/images/wrap-before.jpg" alt="Before wrap" />
-        <div class="ba-line" id="ba-line" style="left:50%">
-          <div class="ba-knob">
-            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </div>
-        </div>
-        <div class="ba-hint">← Drag to compare →</div>
-        <span class="ba-lb ba-lb-b">Before</span>
-        <span class="ba-lb ba-lb-a">After</span>
-      </div>
-      <a href="#products" class="sec-cta rv">
-        Get This For Your Car
-        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </section>
-
 
   <!-- MATERIALS -->
   <section class="sec" style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);" id="materials">
@@ -1282,6 +1281,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       wrap.addEventListener('touchstart',  e => { drag = true;  sp(e.touches[0].clientX); }, { passive: true });
       window.addEventListener('touchmove', e => { if (drag) sp(e.touches[0].clientX); },     { passive: true });
       window.addEventListener('touchend',  () => { drag = false; });
+      window.addEventListener('touchcancel', () => { drag = false; });
     })();
 
     /* FAQ */
@@ -1467,31 +1467,31 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
           <div class="cfg-field">
             <label class="cfg-lbl">Stitching Colour</label>
             <div class="cfg-circles" id="stitch-circles">
-              <div class="cfg-circle sel" data-val="White"      title="White"      style="background:#f0ede8;border-color:#888;" onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Red"         title="Red"        style="background:#e63946;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Gold"        title="Gold"       style="background:#d4a843;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Blue"        title="Blue"       style="background:#2563eb;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Green"       title="Green"      style="background:#16a34a;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Orange"      title="Orange"     style="background:#ea580c;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Purple"      title="Purple"     style="background:#7c3aed;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Silver"      title="Silver"     style="background:#aaa;"                      onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Black"       title="Black"      style="background:#111;border-color:#555;"    onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Wine Red"    title="Wine Red"   style="background:#6b1921;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Dark Grey"   title="Dark Grey"  style="background:#4b4b4b;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Apricot"     title="Apricot"    style="background:#fb923c;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Light Blue"  title="Light Blue" style="background:#38bdf8;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Yellow"      title="Yellow"     style="background:#eab308;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Beige"       title="Beige"      style="background:#d4b896;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Rose Red"    title="Rose Red"   style="background:#e11d48;"                   onclick="pickStitch(this)"></div>
-              <div class="cfg-circle"    data-val="Dark Green"  title="Dark Green" style="background:#14532d;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle sel" data-val="White"      title="White"      style="background:#eeeae2;border-color:#888;" onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Red"         title="Red"        style="background:#bd2b37;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Gold"        title="Gold"       style="background:#d5ba54;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Blue"        title="Blue"       style="background:#4563c4;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Green"       title="Green"      style="background:#8fdc7c;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Orange"      title="Orange"     style="background:#e85a2b;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Purple"      title="Purple"     style="background:#9a458a;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Silver"      title="Silver"     style="background:#d8d7d2;"                      onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Black"       title="Black"      style="background:#1e1e20;border-color:#555;"    onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Wine Red"    title="Wine Red"   style="background:#80313a;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Dark Grey"   title="Dark Grey"  style="background:#625f5c;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Apricot"     title="Apricot"    style="background:#ddc49d;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Light Blue"  title="Light Blue" style="background:#5793da;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Yellow"      title="Yellow"     style="background:#f3e052;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Beige"       title="Beige"      style="background:#bfb6a6;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Brown"       title="Brown"      style="background:#7d634b;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Pink"        title="Pink"   style="background:#e25f9f;"                   onclick="pickStitch(this)"></div>
+              <div class="cfg-circle"    data-val="Dark Green"  title="Dark Green" style="background:#2f4d45;"                   onclick="pickStitch(this)"></div>
               <!-- Tri-colour stitching -->
-              <div class="cfg-circle" data-val="Black / Yellow / Red" title="Black / Yellow / Red" style="background:-webkit-conic-gradient(#111 0% 33%,#eab308 33% 66%,#e63946 66% 100%);background:conic-gradient(#111 0% 33%,#eab308 33% 66%,#e63946 66% 100%);" onclick="pickStitch(this)"></div>
-              <div class="cfg-circle" data-val="Blue / White / Red"   title="Blue / White / Red"   style="background:-webkit-conic-gradient(#2563eb 0% 33%,#f0ede8 33% 66%,#e63946 66% 100%);background:conic-gradient(#2563eb 0% 33%,#f0ede8 33% 66%,#e63946 66% 100%);" onclick="pickStitch(this)"></div>
-              <div class="cfg-circle" data-val="Green / White / Red"  title="Green / White / Red"  style="background:-webkit-conic-gradient(#16a34a 0% 33%,#f0ede8 33% 66%,#e63946 66% 100%);background:conic-gradient(#16a34a 0% 33%,#f0ede8 33% 66%,#e63946 66% 100%);" onclick="pickStitch(this)"></div>
-              <div class="cfg-circle" data-val="Grey / White / Red"   title="Grey / White / Red"   style="background:-webkit-conic-gradient(#4b4b4b 0% 33%,#f0ede8 33% 66%,#e63946 66% 100%);background:conic-gradient(#4b4b4b 0% 33%,#f0ede8 33% 66%,#e63946 66% 100%);" onclick="pickStitch(this)"></div>
-              <div class="cfg-circle" data-val="Light Blue / Dark Blue / Red" title="Light Blue / Dark Blue / Red" style="background:-webkit-conic-gradient(#38bdf8 0% 33%,#1e3a8a 33% 66%,#e63946 66% 100%);background:conic-gradient(#38bdf8 0% 33%,#1e3a8a 33% 66%,#e63946 66% 100%);" onclick="pickStitch(this)"></div>
-              <div class="cfg-circle" data-val="Red / Orange / Yellow" title="Red / Orange / Yellow" style="background:-webkit-conic-gradient(#e63946 0% 33%,#ea580c 33% 66%,#eab308 66% 100%);background:conic-gradient(#e63946 0% 33%,#ea580c 33% 66%,#eab308 66% 100%);" onclick="pickStitch(this)"></div>
-              <div class="cfg-circle" data-val="White / Red"          title="White / Red"          style="background:-webkit-conic-gradient(#f0ede8 0% 50%,#e63946 50% 100%);background:conic-gradient(#f0ede8 0% 50%,#e63946 50% 100%);" onclick="pickStitch(this)"></div>
+              <div class="cfg-circle" data-val="Black / Yellow / Red" title="Black / Yellow / Red" style="background:linear-gradient(to right,#2d2d2d 33.3%,#c02e31 33.3%,#c02e31 66.6%,#fde73c 66.6%) border-box;border-color:#555;" onclick="pickStitch(this)"></div>
+              <div class="cfg-circle" data-val="Blue / White / Red"   title="Blue / White / Red"   style="background:linear-gradient(to right,#3656c6 33.3%,#fcfafb 33.3%,#fcfafb 66.6%,#c02e31 66.6%) border-box;" onclick="pickStitch(this)"></div>
+              <div class="cfg-circle" data-val="Green / White / Red"  title="Green / White / Red"  style="background:linear-gradient(to right,#90ae28 33.3%,#ffffff 33.3%,#ffffff 66.6%,#c02e33 66.6%) border-box;" onclick="pickStitch(this)"></div>
+              <div class="cfg-circle" data-val="Grey / White / Red"   title="Grey / White / Red"   style="background:linear-gradient(to right,#605e60 33.3%,#fcfafb 33.3%,#fcfafb 66.6%,#c02e31 66.6%) border-box;" onclick="pickStitch(this)"></div>
+              <div class="cfg-circle" data-val="Light Blue / Dark Blue / Red" title="Light Blue / Dark Blue / Red" style="background:linear-gradient(to right,#49ade7 33.3%,#3656c6 33.3%,#3656c6 66.6%,#c02e31 66.6%) border-box;" onclick="pickStitch(this)"></div>
+              <div class="cfg-circle" data-val="Red / Orange / Yellow" title="Red / Orange / Yellow" style="background:linear-gradient(to right,#c02e31 33.3%,#fe7a26 33.3%,#fe7a26 66.6%,#fee840 66.6%) border-box;" onclick="pickStitch(this)"></div>
             </div>
             <div class="cfg-selected-val" id="stitch-label">White</div>
           </div>
@@ -1507,7 +1507,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
               <button class="cfg-marker-type"     data-type="Holo"      onclick="pickMarkerType(this)" id="marker-holo-btn">Holo</button>
               <button class="cfg-marker-type"     data-type="Flag"      onclick="pickMarkerType(this)">Flag</button>
             </div>
-            <div id="marker-holo-note" style="display:none;font-size:11px;color:var(--muted);margin-top:6px;">Hollow marker isn't available with Genuine Leather or Carbon Fibre.</div>
+            <div id="marker-holo-note" style="display:none;font-size:11px;color:var(--muted);margin-top:6px;">Hollow marker isn't available with Genuine Leather or Carbon Fibre on the top and bottom.</div>
             <!-- Colour/variant row — shown when type !== None -->
             <div class="cfg-marker-variants" id="marker-variants" style="display:none;margin-top:10px;"></div>
             <div class="cfg-selected-val" id="marker-label" style="margin-top:6px;">None</div>
@@ -1717,8 +1717,8 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
 
   /* ═══ COLOURS ═══ */
   var MAT_COLORS = {
-    'Genuine Leather':       ['Black','Black-Perforated','White','White-Perforated','Grey','Grey-Perforated','Light Grey','Light Grey-Perforated','Brown','Brown-Perforated','Coffee','Coffee-Perforated','Beige','Beige-Perforated','Wine Red','Wine Red-Perforated'],
-    'Premium Vegan Leather': ['Black','Black-Perforated','White','White-Perforated','Red','Red-Perforated','Blue','Blue-Perforated','Grey','Grey-Perforated','Brown','Brown-Perforated','Beige','Beige-Perforated'],
+    'Genuine Leather':       ['Black','Black-Perforated','Grey','Grey-Perforated','Light Grey','Light Grey-Perforated','Brown','Brown-Perforated','Coffee','Coffee-Perforated','Beige','Beige-Perforated','Wine Red','Wine Red-Perforated'],
+    'Premium Vegan Leather': ['Black','Black-Perforated','White','White-Perforated','Red','Red-Perforated','Blue','Blue-Perforated','Grey','Grey-Perforated','Brown','Brown-Perforated','Beige','Beige-Perforated','Orange','Orange-Perforated'],
     'Alcantara':             ['Black','Black-Perforated','Blue','Blue-Perforated','Dark Green','Dark Green-Perforated','Dark Grey','Dark Grey-Perforated','Red','Red-Perforated'],
     'Matte Carbon Fiber':    ['Black','Blue','Red'],
     'Glossy Carbon Fiber':   ['Black','Blue','Red'],
@@ -1805,32 +1805,32 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
   // Each variant: [label, css-background]
   var MARKER_VARIANTS = {
     'Leather': [
-      ['Black',        '#2a2a2a'],
-      ['Red',          '#b52020'],
-      ['Grey',         '#7a7a7a'],
-      ['Blue',         '#3a4caa'],
-      ['Pink',         '#c47a8a'],
-      ['Yellow',       '#e8c820'],
-      ['Light Blue',   '#6aaad8'],
-      ['Green',        '#7ab030'],
-      ['Purple',       '#7a3a8a'],
-      ['Coffee Brown', '#4a2a18'],
-      ['Dark Green',   '#1a4a28'],
-      ['Wine Red',     '#6a1a22'],
-      ['Light Grey',   '#b0aca4'],
-      ['White',        '#e8e4e0'],
-      ['Beige',        '#c8a87a'],
-      ['Brown',        '#7a4a28'],
-      ['Orange',       '#d06018'],
+      ['Black',        '#2e2e30'],
+      ['Red',          '#c13134'],
+      ['Grey',         '#686263'],
+      ['Blue',         '#3a5bc8'],
+      ['Pink',         '#c07493'],
+      ['Yellow',       '#fce63e'],
+      ['Light Blue',   '#4ba9e5'],
+      ['Green',        '#8eab26'],
+      ['Purple',       '#7c4687'],
+      ['Coffee Brown', '#33261b'],
+      ['Dark Green',   '#0d5330'],
+      ['Wine Red',     '#741c1e'],
+      ['Light Grey',   '#989793'],
+      ['White',        '#f6f2f3'],
+      ['Beige',        '#bba68a'],
+      ['Brown',        '#6d3912'],
+      ['Orange',       '#fc7920'],
     ],
     'Alcantara': [
-      ['Black',      'radial-gradient(ellipse at 30% 30%,#3a3a3a,#111)'],
-      ['Red',        'radial-gradient(ellipse at 30% 30%,#c02020,#6a0808)'],
-      ['Blue',       'radial-gradient(ellipse at 30% 30%,#2a4aaa,#101840)'],
-      ['Dark Green', 'radial-gradient(ellipse at 30% 30%,#1a4a28,#081808)'],
-      ['Light Blue', 'radial-gradient(ellipse at 30% 30%,#5a9ad0,#1a3858)'],
-      ['Dark Grey',  'radial-gradient(ellipse at 30% 30%,#484848,#202020)'],
-      ['Yellow',     'radial-gradient(ellipse at 30% 30%,#d8b810,#806800)'],
+      ['Black',      'radial-gradient(ellipse at 30% 30%,#353537,#1f1f21)'],
+      ['Red',        'radial-gradient(ellipse at 30% 30%,#e33941,#c6232a)'],
+      ['Blue',       'radial-gradient(ellipse at 30% 30%,#3e58b0,#284095)'],
+      ['Dark Green', 'radial-gradient(ellipse at 30% 30%,#41534c,#2a3c35)'],
+      ['Light Blue', 'radial-gradient(ellipse at 30% 30%,#6e9bcc,#5580b0)'],
+      ['Dark Grey',  'radial-gradient(ellipse at 30% 30%,#444141,#2e2b2b)'],
+      ['Yellow',     'radial-gradient(ellipse at 30% 30%,#f3cf44,#d5b32e)'],
     ],
     'Holo': [
       ['Black',  'url(https://pub-64e1968b1fa54936b3a9ddad28397566.r2.dev/Hollow/Black%20Holo.png) center/cover'],
@@ -1843,12 +1843,12 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       ['Yellow', 'url(https://pub-64e1968b1fa54936b3a9ddad28397566.r2.dev/Hollow/Yellow%20Holo.png) center/cover'],
     ],
     'Flag': [
-      ['Blue-White-Red',    'linear-gradient(to right,#2255cc 33%,#e8e4e0 33%,#e8e4e0 66%,#cc2020 66%)'],
-      ['Black-Red-Yellow',  'linear-gradient(to right,#111 33%,#cc2020 33%,#cc2020 66%,#e8c820 66%)'],
-      ['Grey-White-Red',    'linear-gradient(to right,#666 33%,#e8e4e0 33%,#e8e4e0 66%,#cc2020 66%)'],
-      ['Green-White-Red',   'linear-gradient(to right,#2a8a30 33%,#e8e4e0 33%,#e8e4e0 66%,#cc2020 66%)'],
-      ['Red-Orange-Yellow', 'linear-gradient(to right,#cc2020 33%,#d06018 33%,#d06018 66%,#e8c820 66%)'],
-      ['BMW M',             'linear-gradient(to right,#6aaad8 33%,#2255aa 33%,#2255aa 66%,#cc2020 66%)'],
+      ['Blue-White-Red',    'linear-gradient(to right,#3656c6 33%,#fcfafb 33%,#fcfafb 66%,#c02e31 66%)'],
+      ['Black-Red-Yellow',  'linear-gradient(to right,#2d2d2d 33%,#c02e31 33%,#c02e31 66%,#fde73c 66%)'],
+      ['Grey-White-Red',    'linear-gradient(to right,#605e60 33%,#fcfafb 33%,#fcfafb 66%,#c02e31 66%)'],
+      ['Green-White-Red',   'linear-gradient(to right,#90ae28 33%,#ffffff 33%,#ffffff 66%,#c02e33 66%)'],
+      ['Red-Orange-Yellow', 'linear-gradient(to right,#c02e31 33%,#fe7a26 33%,#fe7a26 66%,#fee840 66%)'],
+      ['BMW M',             'linear-gradient(to right,#49ade7 33%,#3656c6 33%,#3656c6 66%,#c02e31 66%)'],
     ],
   };
 
@@ -1975,6 +1975,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     if (dgCircle) { dgCircle.classList.add('sel'); STITCH_VAL='Dark Grey'; document.getElementById('stitch-label').textContent='Dark Grey'; }
 
     cfgUpdate();
+    if (window.previewFactoryLook) previewFactoryLook();
   }
 
   /* ═══ STITCH PICKER ═══ */
@@ -2031,8 +2032,9 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     var topMat  = topRaw === 'Same as Sides' ? sideMat : topRaw;
     var isCarbon = topMat && topMat.indexOf('Carbon') !== -1;
 
-    /* Hollow centre marker isn't compatible with Genuine Leather or Carbon Fibre */
-    var blocksHollow = isCarbon || sideMat === 'Genuine Leather' || topMat === 'Genuine Leather';
+    /* The marker sits on the top section, so only the top & bottom material matters:
+       Hollow isn't compatible with Genuine Leather or Carbon Fibre there. Genuine Leather sides are fine. */
+    var blocksHollow = isCarbon || topMat === 'Genuine Leather';
     var holoBtn  = document.getElementById('marker-holo-btn');
     var holoNote = document.getElementById('marker-holo-note');
     if (holoBtn) {
@@ -2131,6 +2133,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
         '</button>'+
         '<p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">Free shipping anywhere in Australia · 10–14 business days</p>';
     }
+    if (window.mountPreviewButton) mountPreviewButton();
     updateNextBtn();
   }
 
@@ -2166,8 +2169,9 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       {key:'Address',      value: (document.getElementById('v-address') ? document.getElementById('v-address').value.trim() : '') || 'Not provided'},
       {key:'Side Material',value: sideStr},
       {key:'Top & Bottom', value: topStr || sideStr + ' (same as sides)'},
-      {key:'Stitching',    value: STITCH_VAL},
+      {key:'Stitching',    value: STITCH_VAL || 'White'}, /* White is shown as selected by default */
       {key:'Centre Marker',value: document.getElementById('sel-marker').value},
+      {key:'Paddle Shifters',value: PADDLE_VAL || 'Not answered'},
     ];
     if (product==='install') attrs.push({key:'Area',value:areaLabel[SELECTED_AREA]||''});
     if (PHOTO_URL) attrs.push({key:'Wheel Photo',value:PHOTO_URL});
@@ -2308,5 +2312,6 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     if(e.target === this) closeInstallPopup();
   });
   </script>
+  <script src="/wheel-preview.js"></script>
 </body>
 </html>
