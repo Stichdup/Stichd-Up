@@ -15,7 +15,10 @@ const PHOTOS=[
  {shape:'subaru',make:'subaru',models:['Outback','Liberty','Legacy'],from:2015,to:2017,label:'2015 to 2017 Subaru Liberty and Outback'},
  {shape:'bmw',make:'bmw',models:['X5','X6','X5 G05','X6 G06'],from:2019,label:'BMW X5 and X6 M Sport'},
  {shape:'holden',make:'holden',models:['VF Commodore','Commodore'],from:2013,to:2017,label:'Holden VF Commodore'},
- {shape:'ford',make:'ford',models:['Falcon FG XR6','Falcon'],from:2008,to:2014,label:'Ford Falcon FG XR'},
+ {shape:'ford',make:'ford',models:['Falcon FG XR6'],from:2008,to:2014,label:'Ford Falcon FG XR'},
+ // Falcon: FG from 2008, also used when the year is blank. Before that, the BA/BF wheel, which is also the 4 spoke example.
+ {shape:'falcon-fg',make:'ford',models:['Falcon','Falcon Ute'],from:2008,to:2014,label:'Ford Falcon FG'},
+ {shape:'other-4',make:'ford',models:['Falcon','Falcon Ute'],from:2002,to:2007,label:'2002 to 2007 Ford Falcon'},
  {shape:'porsche',make:'porsche',models:['911','991','718','Cayenne','Macan','Panamera','Taycan','718 Boxster','718 Cayman','718 Spyder'],from:2016,label:'Porsche'},
  {shape:'corolla',make:'toyota',models:['Corolla'],from:2019,label:'Toyota Corolla'},
  {shape:'hilux',make:'toyota',models:['Hilux'],from:2025,needsYear:true,label:'New Toyota HiLux'},
