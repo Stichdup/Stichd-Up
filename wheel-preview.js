@@ -43,7 +43,11 @@ const PHOTOS=[
  // Ranger and Everest: the newer wheel is also used when the year is blank.
  {shape:'ranger-new',make:'ford',models:['Ranger','Everest'],from:2022,label:'2022 on Ford Ranger and Everest'},
  {shape:'ranger-old',make:'ford',models:['Ranger','Everest'],from:2015,to:2021,label:'2015 to 2021 Ford Ranger and Everest'},
- {shape:'vw',make:'volkswagen',label:'Volkswagen Golf GTI'},
+ // Volkswagen: models that only came one way go by name. The rest go by year, and a blank year shows the newer wheel.
+ {shape:'vw-new',make:'volkswagen',models:['Golf 8','Golf GTD 8','Golf GTE 8','Golf GTI 8','Golf R 8'],label:'Newer Volkswagen'},
+ {shape:'vw-older',make:'volkswagen',models:['Beetle','Bora','CC','Cabrio','EOS','EOS MK5','EuroVan','FOX','Golf 4','Golf 5','Golf 6','Golf 6 GTI','Golf 7','Golf 7 GTI','Golf GTI 5','Golf Plus','Golf R32','Golf SportWagen','Golf Sportsvan2014','Golf Alltrack','e-Golf','Passat B5','Passat CC','Phaeton','R32','Rabbit','Routan','Scirocco','Sharan','T4','T5','Up!','Up! GTI','Volkswagen VW Jetta 5','Volkswagen VW Passat B6','Volkswagen VW Passat R36'],label:'Older Volkswagen'},
+ {shape:'vw-new',make:'volkswagen',from:2020,label:'Newer Volkswagen'},
+ {shape:'vw-older',make:'volkswagen',to:2019,label:'Older Volkswagen'},
  {shape:'rav4-older',make:'toyota',models:['RAV4'],from:2013,to:2018,label:'2013 to 2018 Toyota RAV4'},
  {shape:'rav4-older',make:'toyota',models:['Corolla'],from:2013,to:2018,label:'2013 to 2018 Toyota Corolla style'},
  {shape:'rav4-older',make:'toyota',models:['Camry'],from:2012,to:2017,label:'2012 to 2017 Toyota Camry style'},
