@@ -583,13 +583,21 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     @media(max-width:767px){
       .startgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
       #start .startcard{padding:14px;}
-      #start .startimg{margin:-14px -14px 14px;aspect-ratio:1/1;}
+      #start .startimg{margin:-14px -14px 14px;}
       #start .startcard h3{font-size:26px;}
       #start .startcard p{font-size:14px;line-height:1.45;}
       #start .startbtns button{flex:1 1 100%;padding:12px 6px;}
     }
+    @media(min-width:1000px){
+      #start .startcard{display:grid;grid-template-columns:52% minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:24px;padding:0 24px 0 0;overflow:hidden;}
+      #start .startcard .startimg{width:100%;grid-column:1;grid-row:1/-1;margin:0;border-radius:0;align-self:stretch;aspect-ratio:auto;height:340px;}
+      #start .startcard h3{grid-column:2;grid-row:1;align-self:end;}
+      #start .startcard p{grid-column:2;grid-row:2;}
+      #start .sprice{grid-column:2;grid-row:3;margin:0 0 14px;}
+      #start .startbtns{grid-column:2;grid-row:4;margin:0;}
+    }
     .fit-chosen[hidden],.pick-note[hidden]{display:none;}
-    #start .startimg{aspect-ratio:16/10;}
+    #start .startimg{aspect-ratio:5/6;}
     .ownergrid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;}
     @media(min-width:768px){.ownergrid{grid-template-columns:1fr 1fr;gap:48px;}}
     .ownerimg{border-radius:var(--rl);overflow:hidden;border:1px solid var(--border);aspect-ratio:4/5;max-width:480px;width:100%;}
@@ -798,7 +806,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       <p class="fit-chosen"><span id="fit-chosen"></span><a href="#products">Change</a></p>
       <div class="startgrid">
         <div class="startcard hl rv">
-          <div class="startimg"><img src="/images/factory-look.jpg" alt="Factory look steering wheel restoration" loading="lazy" /></div>
+          <div class="startimg"><img src="/images/style-factory.jpg" alt="Factory look steering wheel restoration" loading="lazy" /></div>
           <h3>Factory Look</h3>
           <p>Black leather, like original. We've picked everything, just tell us your car.</p>
           <div class="sprice" id="price-factory"></div>          <div class="startbtns">
@@ -806,7 +814,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
           </div>
         </div>
         <div class="startcard rv d1">
-          <div class="startimg"><img src="/images/design-own.jpg" alt="Custom two-tone leather steering wheel with yellow stitching" loading="lazy" /></div>
+          <div class="startimg"><img src="/images/style-design.jpg" alt="Custom two-tone leather steering wheel with yellow stitching" loading="lazy" /></div>
           <h3>Design My Own</h3>
           <p>Choose your materials, colours, stitching and markers.</p>
           <div class="sprice" id="price-design"></div>
