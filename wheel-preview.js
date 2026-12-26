@@ -38,7 +38,10 @@ const PHOTOS=[
  // Ranger: the newer wheel is also used when the year is blank.
  {shape:'ranger-new',make:'ford',models:['Ranger'],from:2022,label:'2022 on Ford Ranger'},
  {shape:'ranger-old',make:'ford',models:['Ranger'],from:2015,to:2021,label:'2015 to 2021 Ford Ranger'},
- {shape:'vw',make:'volkswagen',label:'Volkswagen Golf GTI'}];
+ {shape:'vw',make:'volkswagen',label:'Volkswagen Golf GTI'},
+ {shape:'rav4-older',make:'toyota',models:['RAV4'],from:2013,to:2018,label:'2013 to 2018 Toyota RAV4'},
+ {shape:'rav4-older',make:'toyota',models:['Camry'],from:2012,to:2017,label:'2012 to 2017 Toyota Camry style'},
+ {shape:'honda',make:'honda',label:'Newer Honda'}];
 // No photo for their car: the customer can switch between these two.
 const EXAMPLES=[['other','3 spoke'],['other-4','4 spoke']];
 const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&(!p.models||p.models.includes(model))&&(year?year>=(p.from||0)&&year<=(p.to||9999):!p.needsYear));
