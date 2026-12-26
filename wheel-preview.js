@@ -54,7 +54,7 @@ const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&(!p.models||p.m
 // Names match MAT_COLORS, the stitching circles and MARKER_VARIANTS in index.html.
 const LEATHER_K=['leather','perf'],ALC_K=['nap','perfs'];
 const MATERIALS={
- 'Genuine Leather':{k:LEATHER_K,c:{Black:'#2d2d2e',White:'#ececec',Grey:'#676163','Light Grey':'#979692',Brown:'#7f4e2d',Coffee:'#33261b',Beige:'#9f9b84','Wine Red':'#731c1e'}},
+ 'Genuine Leather':{k:LEATHER_K,c:{Black:'#2d2d2e',Grey:'#676163','Light Grey':'#979692',Brown:'#7f4e2d',Coffee:'#33261b',Beige:'#9f9b84','Wine Red':'#731c1e'}},
  'Premium Vegan Leather':{k:LEATHER_K,c:{Black:'#2d2d2e',White:'#ececec',Red:'#c13031',Blue:'#395bc7',Grey:'#676163',Brown:'#c07c59',Beige:'#dfddce'}},
  'Alcantara':{k:ALC_K,c:{Black:'#202028',Blue:'#2b48a9','Dark Green':'#2e423a','Dark Grey':'#343031',Red:'#e0242e'}},
  'Matte Carbon Fiber':{k:['matte'],c:{Black:'#59585b',Blue:'#4268c4',Red:'#dd4848'}},
