@@ -631,6 +631,11 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       .hero.vid .hero-bg img{opacity:1;}
       .hero.vid .hero-bg-fade{background:linear-gradient(to bottom,transparent 52%,rgba(11,11,11,.5) 68%,rgba(11,11,11,.6)),linear-gradient(to right,rgba(11,11,11,.62),rgba(11,11,11,.4) 38%,rgba(11,11,11,.04) 72%);}
       .hero-pause{bottom:auto;top:110px;}
+      /* Label sits under the headline on phones, so it doesn't cover the top of the wheel */
+      .hero.vid .hero-c{display:flex;flex-direction:column;}
+      .hero.vid .hero-c>*{order:2;}
+      .hero.vid .hero-c>.ht{order:0;}
+      .hero.vid .hero-c>.badge{order:1;align-self:flex-start;}
     }
   </style>
 </head>
