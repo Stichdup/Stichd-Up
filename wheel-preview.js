@@ -18,7 +18,7 @@ const PHOTOS=[
  {shape:'bmw',make:'bmw',models:['1 Series','2 Series','3 Series','4 Series','5 Series','6 Series','7 Series','8 Series','X1','X2','X3','X4','X7','M2','M3','M4','M5','M8','M135i','M240i'],from:2019,needsYear:true,label:'Newer BMW M Sport'},
  {shape:'holden',make:'holden',models:['VF Commodore','Commodore'],from:2013,to:2017,label:'Holden VF Commodore'},
  {shape:'ford',make:'ford',models:['Falcon FG XR6'],from:2008,to:2014,label:'Ford Falcon FG XR'},
- // Falcon: FG from 2008, also used when the year is blank. Before that, the BA/BF wheel, which is also the 4 spoke example.
+ // Falcon: FG from 2008, also used when the year is blank. Before that, the BA/BF wheel.
  {shape:'falcon-fg',make:'ford',models:['Falcon','Falcon Ute'],from:2008,to:2014,label:'Ford Falcon FG'},
  {shape:'other-4',make:'ford',models:['Falcon','Falcon Ute'],from:2002,to:2007,label:'2002 to 2007 Ford Falcon'},
  {shape:'porsche',make:'porsche',models:['911','991','718','Cayenne','Macan','Panamera','Taycan','718 Boxster','718 Cayman','718 Spyder'],from:2016,label:'Porsche'},
@@ -55,8 +55,8 @@ const PHOTOS=[
  // Same generation, 2012 to 2020. The D-MAX changed shape after that, so a blank year shows the example.
  {shape:'colorado',make:'holden',models:['Colorado'],from:2012,to:2020,label:'2012 to 2020 Holden Colorado'},
  {shape:'colorado',make:'isuzu',models:['D-MAX'],from:2012,to:2020,needsYear:true,label:'2012 to 2020 Isuzu D-MAX style'}];
-// No photo for their car: the customer can switch between these two.
-const EXAMPLES=[['other','3 spoke'],['other-4','4 spoke']];
+// No photo for their car: the customer can switch between these two unbranded 3D renders.
+const EXAMPLES=[['example-4','4 spoke'],['example-2','2 spoke']];
 const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&(!p.models||p.models.includes(model))&&(year?year>=(p.from||0)&&year<=(p.to||9999):!p.needsYear));
 
 // ---------- colours, matched to the supplier's swatches ----------
