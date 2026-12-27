@@ -617,8 +617,9 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     .mq-logo,.mq-logo[src$=".png"]{filter:brightness(0) invert(1) !important;opacity:.55;}
     .mq-logo[alt="Bentley"],.mq-logo[src*="bentley"]{filter:none !important;opacity:.55;}
     /* Hero clip */
-    .hero-bg video{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover;object-position:center center;opacity:0;}
+    .hero-bg video{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover;object-position:center top;opacity:0;}
     .hero-bg video.on{opacity:1;}
+    .hero.vid .hero-bg img{object-position:center top;} /* keep the top of the wheel in view on short screens */
     .hero.vid .hero-bg-fade{background:linear-gradient(to right,#0b0b0b 42%,rgba(11,11,11,.72) 49%,rgba(11,11,11,.22) 60%,transparent 72%);}
     .hero.vid .ht{text-shadow:0 2px 18px rgba(0,0,0,.55);}
     .hero.vid .hs,.hero.vid .flink{text-shadow:0 1px 10px rgba(0,0,0,.85);}
@@ -689,7 +690,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
   <!-- HERO -->
   <section class="hero vid">
     <div class="hero-bg">
-      <picture><source media="(max-width:768px)" srcset="/images/hero-phone.webp" /><img src="/images/hero-desktop.webp" alt="Finished steering wheel wrap with blue marker and stitching" fetchpriority="high" /></picture>
+      <picture><source media="(max-width:768px)" srcset="/images/hero-phone-2.webp" /><img src="/images/hero-desktop.webp" alt="Finished steering wheel wrap with blue marker and stitching" fetchpriority="high" /></picture>
       <video id="hero-vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="hero-bg-fade"></div>
       <div class="hero-bg-bottom"></div>
@@ -720,7 +721,7 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     let want=!(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||/2g|3g/.test(c.effectiveType||'')),seen=true;
     b.type='button';b.className='hero-pause';h.append(b);v.muted=true;
     const label=()=>{b.innerHTML=ico(v.paused);b.setAttribute('aria-label',v.paused?'Play video':'Pause video')};
-    const sync=()=>{if(want&&seen){if(!v.src)v.src='/images/hero-'+(innerWidth>768?'desktop':'phone')+'.mp4';v.play().catch(()=>{})}else v.pause()};
+    const sync=()=>{if(want&&seen){if(!v.src)v.src='/images/hero-'+(innerWidth>768?'desktop':'phone-2')+'.mp4';v.play().catch(()=>{})}else v.pause()};
     b.onclick=()=>{want=v.paused;sync()};v.onplay=v.onpause=label;v.onplaying=()=>v.classList.add('on');label();
     const start=()=>setTimeout(()=>new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;sync()}).observe(h),200);
     document.readyState==='complete'?start():addEventListener('load',start);
