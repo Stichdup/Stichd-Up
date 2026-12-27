@@ -616,7 +616,22 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
     .nd{background:rgba(13,14,15,.94);}
     .mq-logo,.mq-logo[src$=".png"]{filter:brightness(0) invert(1) !important;opacity:.55;}
     .mq-logo[alt="Bentley"],.mq-logo[src*="bentley"]{filter:none !important;opacity:.55;}
-</style>
+    /* Hero clip */
+    .hero-bg video{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover;object-position:center center;opacity:0;}
+    .hero-bg video.on{opacity:1;}
+    .hero.vid .hero-bg-fade{background:linear-gradient(to right,#0b0b0b 42%,rgba(11,11,11,.72) 49%,rgba(11,11,11,.22) 60%,transparent 72%);}
+    .hero.vid .ht{text-shadow:0 2px 18px rgba(0,0,0,.55);}
+    .hero.vid .hs,.hero.vid .flink{text-shadow:0 1px 10px rgba(0,0,0,.85);}
+    .hero.vid .badge{background:rgba(11,11,11,.62);}
+    .hero-pause{position:absolute;right:16px;bottom:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(11,11,11,.55);display:grid;place-items:center;cursor:pointer;}
+    .hero-pause svg{width:16px;height:16px;fill:#fff;}
+    @media(max-width:768px){
+      .hero-bg video{width:100%;}
+      .hero.vid .hero-bg img{opacity:1;}
+      .hero.vid .hero-bg-fade{background:linear-gradient(to bottom,transparent 52%,rgba(11,11,11,.5) 68%,rgba(11,11,11,.6)),linear-gradient(to right,rgba(11,11,11,.62),rgba(11,11,11,.4) 38%,rgba(11,11,11,.04) 72%);}
+      .hero-pause{bottom:auto;top:110px;}
+    }
+  </style>
 </head>
 <body>
 
@@ -672,9 +687,10 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
   </nav>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero vid">
     <div class="hero-bg">
-      <img src="/images/bmw-1.jpeg" alt="Custom wrapped steering wheel" />
+      <picture><source media="(max-width:768px)" srcset="/images/hero-phone.webp" /><img src="/images/hero-desktop.webp" alt="Finished steering wheel wrap with blue marker and stitching" fetchpriority="high" /></picture>
+      <video id="hero-vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="hero-bg-fade"></div>
       <div class="hero-bg-bottom"></div>
     </div>
@@ -694,6 +710,22 @@ src="https://www.facebook.com/tr?id=1009200434637468&ev=PageView&noscript=1"
       </div>
     </div>
   </section>
+
+  <script>
+  /* Hero clip. The still image shows first; the video only starts downloading once the rest of the page has loaded.
+     Skipped for visitors who prefer less motion, are saving data or are on a very slow connection. */
+  (function(){
+    const v=document.getElementById('hero-vid'),h=v.closest('.hero'),b=document.createElement('button'),c=navigator.connection||{};
+    const ico=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(p?'M7 4l14 8-14 8z':'M6 4h4v16H6zM14 4h4v16h-4z')+'"/></svg>';
+    let want=!(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||/2g|3g/.test(c.effectiveType||'')),seen=true;
+    b.type='button';b.className='hero-pause';h.append(b);v.muted=true;
+    const label=()=>{b.innerHTML=ico(v.paused);b.setAttribute('aria-label',v.paused?'Play video':'Pause video')};
+    const sync=()=>{if(want&&seen){if(!v.src)v.src='/images/hero-'+(innerWidth>768?'desktop':'phone')+'.mp4';v.play().catch(()=>{})}else v.pause()};
+    b.onclick=()=>{want=v.paused;sync()};v.onplay=v.onpause=label;v.onplaying=()=>v.classList.add('on');label();
+    const start=()=>setTimeout(()=>new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;sync()}).observe(h),200);
+    document.readyState==='complete'?start():addEventListener('load',start);
+  })();
+  </script>
 
   <!-- STATS BAND -->
   <div class="statsband">
