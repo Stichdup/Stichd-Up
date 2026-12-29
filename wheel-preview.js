@@ -54,7 +54,10 @@ const PHOTOS=[
  {shape:'honda',make:'honda',label:'Newer Honda'},
  // Same generation, 2012 to 2020. The D-MAX changed shape after that, so a blank year shows the example.
  {shape:'colorado',make:'holden',models:['Colorado'],from:2012,to:2020,label:'2012 to 2020 Holden Colorado'},
- {shape:'colorado',make:'isuzu',models:['D-MAX'],from:2012,to:2020,needsYear:true,label:'2012 to 2020 Isuzu D-MAX style'}];
+ {shape:'colorado',make:'isuzu',models:['D-MAX'],from:2012,to:2020,needsYear:true,label:'2012 to 2020 Isuzu D-MAX style'},
+ // Evo 8: picked by name, or by year when the customer picks the general Lancer Evolution.
+ {shape:'evo-8',make:'mitsubishi',models:['Lancer Evolution 8 VIII'],label:'Mitsubishi Lancer Evolution 8'},
+ {shape:'evo-8',make:'mitsubishi',models:['Lancer Evolution'],from:2003,to:2004,needsYear:true,label:'Mitsubishi Lancer Evolution 8'}];
 // No photo for their car: the customer can switch between these two unbranded 3D renders.
 const EXAMPLES=[['example-4','4 spoke'],['example-2','2 spoke']];
 const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&(!p.models||p.models.includes(model))&&(year?year>=(p.from||0)&&year<=(p.to||9999):!p.needsYear));
