@@ -105,6 +105,11 @@ function slots(cx,y,T,c,wide=1){
  for(const[v,h]of ROWS)for(const i of[-1,0,1]){const x=i*T*.115*wide,w=T*.032*wide;back+=q(x-T*.006,v-.012,w*1.12,T*(h+.008),-T*.008);front+=q(x,v+.004,w,T*h*.92,-T*.008)}
  return `<path d="${back}" fill="#050505" stroke="#fff" stroke-opacity=".12" stroke-width="${T*.006}"/><path d="${front}" fill="${c}"/>`}
 
+// Flag markers are wider than the other types: three strips side by side.
+// Stretches a path sideways around the marker's centre, and a little past the rim, where the clip trims it.
+const FLAG_WIDE=2;
+const widen=(d,cx,cy)=>d.replace(/([\d.]+) ([\d.]+)/g,(_,x,y)=>(cx+(x-cx)*FLAG_WIDE).toFixed(1)+' '+(+y+(y<cy?-8:8)));
+
 function svg(shape,T,D,st,th){
  const w=WHEELS[shape],tc=T.c,dc=D.c,file='/images/wheels/'+shape,[x,y,z]=w.box,p=w.parts,box=`x="${x}" y="${y}" width="${z}" height="${z}"`,Z=2.3;
  // Alcantara texture, tiled across the wheel and clipped to the section
@@ -112,11 +117,12 @@ function svg(shape,T,D,st,th){
  let h=`<defs>${pat('wp-pT',T.k,tc,Z)}${pat('wp-pD',D.k,dc,Z)}${st&&st[1]!=='tri'&&st[1]!=='grid'?pat('wp-pS',st[1],st[2],Z):''}<clipPath id="wp-cT"><path d="${p.top+p.bottom}"/></clipPath><clipPath id="wp-cD"><path d="${p.left+p.right}"/></clipPath><clipPath id="wp-cS"><path d="${w.stripe}"/></clipPath><filter id="wp-sh" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="22"/></filter></defs>
  <path d="${w.outline}" transform="translate(0 26)" fill="#000" fill-opacity=".4" filter="url(#wp-sh)"/><image href="${file}.webp" ${box}/>
  ${nap(T.k,tc,p.top+p.bottom,'wp-cT')}${nap(D.k,dc,p.left+p.right,'wp-cD')}<path d="${p.top+p.bottom}" fill="url(#wp-pT)"/><path d="${p.left+p.right}" fill="url(#wp-pD)"/>`;
- const ys=w.stripe.match(/[\d.]+ [\d.]+/g).map(q=>+q.split(' ')[1]),top=Math.min(...ys);
- if(st)h+=st[1]==='grid'?slots(x+z/2,top,Math.max(...ys)-top,st[2]):st[1]==='tri'?w.thirds.map((d,i)=>`<path d="${d}" fill="${st[2][i]}"/>`).join(''):nap(st[1],st[2],w.stripe,'wp-cS')+`<path d="${w.stripe}" fill="url(#wp-pS)"/>`;
+ const pts=w.stripe.match(/[\d.]+ [\d.]+/g).map(q=>q.split(' ').map(Number)),xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),top=Math.min(...ys);
+ const flag=d=>widen(d,(Math.min(...xs)+Math.max(...xs))/2,(top+Math.max(...ys))/2),tri=st&&st[1]==='tri';
+ if(st)h+=st[1]==='grid'?slots(x+z/2,top,Math.max(...ys)-top,st[2]):tri?`<g clip-path="url(#wp-cT)">${w.thirds.map((d,i)=>`<path d="${flag(d)}" fill="${st[2][i]}"/>`).join('')}</g>`:nap(st[1],st[2],w.stripe,'wp-cS')+`<path d="${w.stripe}" fill="url(#wp-pS)"/>`;
  h+=`<image href="${file}-shade.webp" ${box}/><image href="${file}-shine.webp" ${box} clip-path="url(#wp-cT)" opacity="${SHINE[T.k]}"/><image href="${file}-shine.webp" ${box} clip-path="url(#wp-cD)" opacity="${SHINE[D.k]}"/>
  <path d="${w.seams.join('')}" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="5"/>`;
- if(st&&st[1]!=='grid')h+=`<path d="${w.stripe}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="4"/>`;
+ if(st&&st[1]!=='grid')h+=`<path d="${tri?flag(w.stripe):w.stripe}" ${tri?'clip-path="url(#wp-cT)" ':''}fill="none" stroke="#000" stroke-opacity=".55" stroke-width="4"/>`;
  // One colour: cross stitch. Three colours: one runs along each edge and the middle one zigzags between them.
  const d=th.map(()=>''),P=w.stitch,pt=([a,b,n,m],u,v=0)=>[a+n*u-m*v,b+m*u+n*v],xy=q=>q[0].toFixed(1)+' '+q[1].toFixed(1);
  if(th.length<3)P.forEach(p=>{d[0]+=`M${xy(pt(p,5,-6))}L${xy(pt(p,23,6))}`;d[th.length-1]+=`M${xy(pt(p,5,6))}L${xy(pt(p,23,-6))}`});
