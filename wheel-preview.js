@@ -59,7 +59,7 @@ const PHOTOS=[
  {shape:'evo-8',make:'mitsubishi',models:['Lancer Evolution 7 VII','Lancer Evolution 8 VIII','Lancer Evolution 9 IX'],label:'Mitsubishi Lancer Evolution 7, 8 and 9'},
  {shape:'evo-8',make:'mitsubishi',models:['Lancer Evolution'],from:2001,to:2007,needsYear:true,label:'Mitsubishi Lancer Evolution 7, 8 and 9'}];
 // No photo for their car: the customer can switch between these two unbranded 3D renders.
-const EXAMPLES=[['example-4','4 spoke'],['example-2','2 spoke']];
+const EXAMPLES=[['example-4','4 spoke'],['example-3','3 spoke']];
 const findPhoto=(make,model,year)=>PHOTOS.find(p=>p.make===make&&(!p.models||p.models.includes(model))&&(year?year>=(p.from||0)&&year<=(p.to||9999):!p.needsYear));
 
 // ---------- colours, matched to the supplier's swatches ----------
