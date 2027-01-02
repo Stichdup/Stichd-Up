@@ -73,7 +73,7 @@ const MATERIALS={
  'Glossy Carbon Fiber':{k:['gloss'],c:{Black:'#1b1a19',Blue:'#1b46c0',Red:'#d51d22'}},
  'Forged Carbon Fiber':{k:['forged'],c:{'Forged Carbon':'#2a2a29'}}};
 const BWR=['#3656c6','#fcfafb','#c02e31'],GER=['#2d2d2d','#c02e31','#fde73c'],GWR=['#605e60','#fcfafb','#c02e31'],ITA=['#90ae28','#ffffff','#c02e33'],BBR=['#49ade7','#3656c6','#c02e31'],ROY=['#c02e31','#fe7a26','#fee840'];
-const THREAD={White:['#eeeae2'],Red:['#bd2b37'],Gold:['#d5ba54'],Blue:['#4563c4'],Green:['#8fdc7c'],Orange:['#e85a2b'],Purple:['#9a458a'],Silver:['#d8d7d2'],Black:['#1e1e20'],'Wine Red':['#80313a'],'Dark Grey':['#625f5c'],Apricot:['#ddc49d'],'Light Blue':['#5793da'],Yellow:['#f3e052'],Beige:['#bfb6a6'],Brown:['#7d634b'],Pink:['#e25f9f'],'Dark Green':['#2f4d45'],
+const THREAD={White:['#eeeae2'],Red:['#bd2b37'],Gold:['#d5ba54'],Blue:['#4563c4'],Green:['#8fdc7c'],Orange:['#e85a2b'],'Cyber Orange':['#f59b1e'],Purple:['#9a458a'],Silver:['#d8d7d2'],Black:['#1e1e20'],'Wine Red':['#80313a'],'Dark Grey':['#625f5c'],Apricot:['#ddc49d'],'Light Blue':['#5793da'],Yellow:['#f3e052'],Beige:['#bfb6a6'],Brown:['#7d634b'],Pink:['#e25f9f'],'Dark Green':['#2f4d45'],
  'Black / Yellow / Red':GER,'Blue / White / Red':BWR,'Green / White / Red':ITA,'Grey / White / Red':GWR,'Light Blue / Dark Blue / Red':BBR,'Red / Orange / Yellow':ROY};
 const MARKER={
  Leather:{k:'leather',c:{Black:'#2e2e30',Red:'#c13134',Grey:'#686263',Blue:'#3a5bc8',Pink:'#c07493',Yellow:'#fce63e','Light Blue':'#4ba9e5',Green:'#8eab26',Purple:'#7c4687','Coffee Brown':'#33261b','Dark Green':'#0d5330','Wine Red':'#741c1e','Light Grey':'#989793',White:'#f6f2f3',Beige:'#bba68a',Brown:'#6d3912',Orange:'#fc7920'}},
